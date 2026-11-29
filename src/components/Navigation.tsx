@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, ImageDown, FileText, QrCode, Type, Image as ImageIcon, Layers, ArrowDown, RefreshCw, Sparkles, ScanSearch, Hash } from "lucide-react";
+import { Menu, X, ChevronDown, ImageDown, FileText, QrCode, Type, Image as ImageIcon, Layers, ArrowDown, RefreshCw, Sparkles, ScanSearch, Hash, Gauge } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import ThemeToggle from "./ThemeToggle";
 import logo from "@/assets/nav-logo.png";
@@ -13,6 +13,7 @@ const mediaTools = [
 ];
 
 const socialTools = [
+  { to: "/car-speed-test", label: "Car Speed Test", icon: Gauge, desc: "Live GPS car speedometer" },
   { to: "/best-hashtags-for-instagram", label: "Instagram Hashtags", icon: Hash, desc: "Best 2026 trending & viral tags" },
   { to: "/facebook-reels-hashtags", label: "FB Reels Hashtags", icon: Hash, desc: "Trending, viral & copy-paste tags for 2026" },
   { to: "/tools/art-prompt-generator", label: "Art Prompt Generator", icon: Sparkles, desc: "Generate creative ideas" },

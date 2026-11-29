@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   ImageDown, Layers, ArrowDown, RefreshCw, Sparkles, Image as ImageIcon,
-  FileImage, ArrowRight, Hash
+  FileImage, ArrowRight, Hash, Gauge
 } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -50,6 +50,10 @@ const converters = [
   { to: "/tools/image-dpi-checker", label: "Image DPI Checker", desc: "Check any image's DPI & print readiness online" },
 ];
 
+const utilityTools = [
+  { to: "/car-speed-test", label: "Car Speed Test", desc: "Live GPS vehicle speedometer with HUD mode, trip stats & speed warnings" },
+];
+
 const creativeTools = [
   { to: "/tools/art-prompt-generator", label: "Art Prompt Generator", desc: "Generate unlimited creative art prompts & ideas" },
 ];
@@ -60,6 +64,7 @@ const socialTools = [
 ];
 
 const categories = [
+  { id: "utilities", title: "Live Utilities & Speedometers", icon: Gauge, tools: utilityTools, color: "blue" },
   { id: "compressors", title: "Image Compressors", icon: ImageDown, tools: imageCompressors, color: "rose" },
   { id: "size", title: "Image Size Adjusters", icon: Layers, tools: sizeTools, color: "amber" },
   { id: "converters", title: "Image Format Converters", icon: RefreshCw, tools: converters, color: "blue" },
