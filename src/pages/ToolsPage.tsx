@@ -51,7 +51,7 @@ const converters = [
 ];
 
 const utilityTools = [
-  { to: "/car-speed-test", label: "Car Speed Test", desc: "Live GPS vehicle speedometer with HUD mode, trip stats & speed warnings" },
+  { to: "/tools/car-speed-test", label: "Car Speed Test", desc: "Live GPS vehicle speedometer with HUD mode, trip stats & speed warnings" },
 ];
 
 const creativeTools = [

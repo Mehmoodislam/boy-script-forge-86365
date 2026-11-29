@@ -134,8 +134,10 @@ function App() {
                             <Route path="/facebook-reels-hashtags/" element={<FacebookReelsHashtagsPage />} />
                             <Route path="/best-hashtags-for-instagram" element={<InstagramHashtagsPage />} />
                             <Route path="/best-hashtags-for-instagram/" element={<InstagramHashtagsPage />} />
-                            <Route path="/car-speed-test" element={<CarSpeedTestPage />} />
-                            <Route path="/car-speed-test/" element={<CarSpeedTestPage />} />
+                            <Route path="/tools/car-speed-test" element={<CarSpeedTestPage />} />
+                            <Route path="/tools/car-speed-test/" element={<CarSpeedTestPage />} />
+                            <Route path="/car-speed-test" element={<Navigate to="/tools/car-speed-test" replace />} />
+                            <Route path="/car-speed-test/" element={<Navigate to="/tools/car-speed-test" replace />} />
                             <Route path="/jobs" element={<JobsPage />} />
                             <Route path="/jobs/:slug" element={<JobDetailPage />} />
                             <Route path="/games" element={<GamesPage />} />
