@@ -58,6 +58,7 @@ import ArtPromptGeneratorPage from "./pages/ArtPromptGeneratorPage";
 import FacebookReelsHashtagsPage from "./pages/FacebookReelsHashtagsPage";
 import InstagramHashtagsPage from "./pages/InstagramHashtagsPage";
 import CarSpeedTestPage from "./pages/CarSpeedTestPage";
+import ImageMetadataViewerPage from "./pages/ImageMetadataViewerPage";
 import ToolsPage from "./pages/ToolsPage";
 import { ThemeProvider } from "@/hooks/use-theme";
 import SEOHead from "@/components/SEOHead";
@@ -138,6 +139,10 @@ function App() {
                             <Route path="/tools/car-speed-test/" element={<CarSpeedTestPage />} />
                             <Route path="/car-speed-test" element={<Navigate to="/tools/car-speed-test" replace />} />
                             <Route path="/car-speed-test/" element={<Navigate to="/tools/car-speed-test" replace />} />
+                            <Route path="/tools/image-metadata-viewer" element={<ImageMetadataViewerPage />} />
+                            <Route path="/tools/image-metadata-viewer/" element={<ImageMetadataViewerPage />} />
+                            <Route path="/image-metadata-viewer" element={<Navigate to="/tools/image-metadata-viewer" replace />} />
+                            <Route path="/image-metadata-viewer/" element={<Navigate to="/tools/image-metadata-viewer" replace />} />
                             <Route path="/jobs" element={<JobsPage />} />
                             <Route path="/jobs/:slug" element={<JobDetailPage />} />
                             <Route path="/games" element={<GamesPage />} />
