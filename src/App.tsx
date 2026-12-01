@@ -62,6 +62,7 @@ import ImageMetadataViewerPage from "./pages/ImageMetadataViewerPage";
 import ToolsPage from "./pages/ToolsPage";
 import { ThemeProvider } from "@/hooks/use-theme";
 import SEOHead from "@/components/SEOHead";
+import BottomSlideBanner from "@/components/BottomSlideBanner";
 
 const queryClient = new QueryClient();
 
@@ -157,6 +158,7 @@ function App() {
                             {/* Fallback Catch-all */}
                             <Route path="*" element={<Navigate to="/" replace />} />
                         </Routes>
+                        <BottomSlideBanner />
                     </Router>
                 </TooltipProvider>
             </ThemeProvider>
