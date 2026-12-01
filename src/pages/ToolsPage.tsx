@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   ImageDown, Layers, ArrowDown, RefreshCw, Sparkles, Image as ImageIcon,
-  FileImage, ArrowRight, Hash, Gauge
+  FileImage, ArrowRight, Hash, Gauge, Maximize2
 } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -40,6 +40,10 @@ const sizeTools = [
   { to: "/tools/reduce-jpg-size", label: "Reduce JPG Size", desc: "Quickly reduce JPG to a smaller size" },
 ];
 
+const resizeTools = [
+  { to: "/tools/youtube-banner-resizer", label: "YouTube Banner Resizer", desc: "Resize images to YouTube banner (2560×1440), thumbnail, profile photo & custom dimensions" },
+];
+
 const converters = [
   { to: "/tools/webp-to-jpg", label: "WebP to JPG", desc: "Convert WebP images to standard JPEG format" },
   { to: "/tools/webp-to-png", label: "WebP to PNG", desc: "Convert WebP images to PNG format" },
@@ -68,6 +72,7 @@ const categories = [
   { id: "utilities", title: "Live Utilities & Speedometers", icon: Gauge, tools: utilityTools, color: "blue" },
   { id: "compressors", title: "Image Compressors", icon: ImageDown, tools: imageCompressors, color: "rose" },
   { id: "size", title: "Image Size Adjusters", icon: Layers, tools: sizeTools, color: "amber" },
+  { id: "resize", title: "Image Resizers", icon: Maximize2, tools: resizeTools, color: "teal" },
   { id: "converters", title: "Image Format Converters", icon: RefreshCw, tools: converters, color: "blue" },
   { id: "creative", title: "Creative Tools", icon: Sparkles, tools: creativeTools, color: "violet" },
   { id: "social", title: "Social Media Tools", icon: Hash, tools: socialTools, color: "emerald" },
@@ -79,6 +84,7 @@ const colorMap: Record<string, { badge: string; border: string; hover: string; i
   blue: { badge: "bg-blue-50 text-blue-700 border-blue-200", border: "border-[#E6E2D8]", hover: "hover:border-blue-300", icon: "text-blue-500", bg: "bg-blue-50" },
   violet: { badge: "bg-violet-50 text-violet-700 border-violet-200", border: "border-[#E6E2D8]", hover: "hover:border-violet-300", icon: "text-violet-500", bg: "bg-violet-50" },
   emerald: { badge: "bg-emerald-50 text-emerald-700 border-emerald-200", border: "border-[#E6E2D8]", hover: "hover:border-emerald-300", icon: "text-emerald-600", bg: "bg-emerald-50" },
+  teal: { badge: "bg-teal-50 text-teal-700 border-teal-200", border: "border-[#E6E2D8]", hover: "hover:border-teal-300", icon: "text-teal-500", bg: "bg-teal-50" },
 };
 
 const ToolsPage = () => {

@@ -150,8 +150,6 @@ function App() {
                             <Route path="/image-metadata-viewer/" element={<Navigate to="/tools/image-metadata-viewer" replace />} />
                             <Route path="/tools/youtube-banner-resizer" element={<YouTubeBannerResizerPage />} />
                             <Route path="/tools/youtube-banner-resizer/" element={<YouTubeBannerResizerPage />} />
-                            <Route path="/resize-image-for-youtube-banner" element={<YouTubeBannerResizerPage />} />
-                            <Route path="/resize-image-for-youtube-banner/" element={<YouTubeBannerResizerPage />} />
                             <Route path="/jobs" element={<JobsPage />} />
                             <Route path="/jobs/:slug" element={<JobDetailPage />} />
                             <Route path="/games" element={<GamesPage />} />

@@ -53,7 +53,7 @@ const PRESETS: Preset[] = [
 const MAX_FILES = 10;
 const ACCEPTED = "image/jpeg,image/png,image/webp";
 
-const PAGE_URL = "https://freeimageprompt.com/resize-image-for-youtube-banner/";
+const PAGE_URL = "https://freeimageprompt.com/tools/youtube-banner-resizer";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
