@@ -59,6 +59,7 @@ import FacebookReelsHashtagsPage from "./pages/FacebookReelsHashtagsPage";
 import InstagramHashtagsPage from "./pages/InstagramHashtagsPage";
 import CarSpeedTestPage from "./pages/CarSpeedTestPage";
 import ImageMetadataViewerPage from "./pages/ImageMetadataViewerPage";
+import YouTubeBannerResizerPage from "./pages/YouTubeBannerResizerPage";
 import ToolsPage from "./pages/ToolsPage";
 import { ThemeProvider } from "@/hooks/use-theme";
 import SEOHead from "@/components/SEOHead";
@@ -147,6 +148,10 @@ function App() {
                             <Route path="/tools/image-metadata-viewer/" element={<ImageMetadataViewerPage />} />
                             <Route path="/image-metadata-viewer" element={<Navigate to="/tools/image-metadata-viewer" replace />} />
                             <Route path="/image-metadata-viewer/" element={<Navigate to="/tools/image-metadata-viewer" replace />} />
+                            <Route path="/tools/youtube-banner-resizer" element={<YouTubeBannerResizerPage />} />
+                            <Route path="/tools/youtube-banner-resizer/" element={<YouTubeBannerResizerPage />} />
+                            <Route path="/resize-image-for-youtube-banner" element={<YouTubeBannerResizerPage />} />
+                            <Route path="/resize-image-for-youtube-banner/" element={<YouTubeBannerResizerPage />} />
                             <Route path="/jobs" element={<JobsPage />} />
                             <Route path="/jobs/:slug" element={<JobDetailPage />} />
                             <Route path="/games" element={<GamesPage />} />

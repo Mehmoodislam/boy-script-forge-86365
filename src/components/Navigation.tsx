@@ -6,6 +6,7 @@ import logo from "@/assets/nav-logo.png";
 
 const mediaTools = [
   { to: "/tools/jpg-compress", label: "JPG Compressor", icon: ImageIcon, desc: "Batch image optimization" },
+  { to: "/tools/youtube-banner-resizer", label: "YouTube Banner Resizer", icon: ImageIcon, desc: "Resize for YouTube" },
   { to: "/tools/increase-jpg-size", label: "Increase JPG Size", icon: Layers, desc: "Specific KB enlargement" },
   { to: "/tools/reduce-jpg-size", label: "Reduce JPG Size", icon: ArrowDown, desc: "Fast weight reduction" },
   { to: "/tools/compress-jpg-to-5kb", label: "JPG to 5KB", icon: ImageDown, desc: "Ultra small optimization" },
