@@ -41,6 +41,7 @@ const Navigation = () => {
 
   const links = [
     { to: "/", label: "Home" },
+    { to: "/wallpapers", label: "Wallpapers" },
     { to: "/jobs", label: "Jobs" },
     { to: "/about", label: "About" },
     { to: "/games", label: "Games" },

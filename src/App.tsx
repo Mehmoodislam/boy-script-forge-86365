@@ -60,6 +60,9 @@ import InstagramHashtagsPage from "./pages/InstagramHashtagsPage";
 import CarSpeedTestPage from "./pages/CarSpeedTestPage";
 import ImageMetadataViewerPage from "./pages/ImageMetadataViewerPage";
 import YouTubeBannerResizerPage from "./pages/YouTubeBannerResizerPage";
+import WallpapersPage from "./pages/WallpapersPage";
+import WallpaperDetailPage from "./pages/WallpaperDetailPage";
+import WallpaperSection from "./components/WallpaperSection";
 import ToolsPage from "./pages/ToolsPage";
 import { ThemeProvider } from "@/hooks/use-theme";
 import SEOHead from "@/components/SEOHead";
@@ -77,6 +80,7 @@ const Home = () => (
         <Navigation />
         <Hero />
         <ToolSection />
+        <WallpaperSection />
         <About />
         <HowToUse />
         <Benefits />
@@ -150,6 +154,9 @@ function App() {
                             <Route path="/image-metadata-viewer/" element={<Navigate to="/tools/image-metadata-viewer" replace />} />
                             <Route path="/tools/youtube-banner-resizer" element={<YouTubeBannerResizerPage />} />
                             <Route path="/tools/youtube-banner-resizer/" element={<YouTubeBannerResizerPage />} />
+                            <Route path="/wallpapers" element={<WallpapersPage />} />
+                            <Route path="/wallpapers/" element={<WallpapersPage />} />
+                            <Route path="/wallpapers/:slug" element={<WallpaperDetailPage />} />
                             <Route path="/jobs" element={<JobsPage />} />
                             <Route path="/jobs/:slug" element={<JobDetailPage />} />
                             <Route path="/games" element={<GamesPage />} />
