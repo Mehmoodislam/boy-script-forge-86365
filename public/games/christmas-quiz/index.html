@@ -55,7 +55,7 @@
   .opt.wrong{background:rgba(220,38,38,.28);border-color:#f87171;color:#fee2e2}
   .opt-letter{
     width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.12);
-    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;shrink:0;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;
   }
   .fact{
     display:none;padding:12px 14px;border-radius:14px;margin-bottom:16px;
@@ -96,7 +96,7 @@
       <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 
       <h1 style="font-size:14px;color:#cbd5e1;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">
-        🎄 Christmas <span>Trivia Quiz</span>
+        🎄 Christmas <span>Trivia Quiz</span> · 120 Questions
       </h1>
       <div class="q-text" id="qText"></div>
       <div class="options" id="optionsBox"></div>
@@ -116,13 +116,14 @@
         <a class="btn btn-wa" id="waShare" href="#" target="_blank" rel="noopener">💬 Share Score</a>
         <button class="btn btn-copy" id="copyScoreBtn">📋 Copy Result</button>
       </div>
-      <button class="btn" id="playAgainBtn">Play Quiz Again ↻</button>
+      <button class="btn" id="playAgainBtn">Play Next 10 Questions ↻</button>
     </div>
   </div>
 
 <script>
 (() => {
   const QUESTIONS = [
+    // Original 10 questions
     {
       q: "In the song 'Twelve Days of Christmas', how many total gifts are given across all 12 verses?",
       opts: ["78 gifts", "144 gifts", "364 gifts", "120 gifts"],
@@ -182,9 +183,672 @@
       opts: ["Fruitcake", "Gingerbread Men", "Shortbread", "Yule Log"],
       ans: 1,
       fact: "Queen Elizabeth I had royal bakers make gingerbread cookies shaped like her important visitors!"
+    },
+
+    // 100 Additional Questions (11 - 110)
+    {
+      q: "Which retail store created Rudolph the Red-Nosed Reindeer in 1939 as a coloring book giveaway?",
+      opts: ["Macy's", "Montgomery Ward", "Sears", "Harrods"],
+      ans: 1,
+      fact: "Copywriter Robert L. May wrote Rudolph's story for Montgomery Ward, distributing 2.4 million copies in 1939."
+    },
+    {
+      q: "How many reindeer pull Santa's sleigh when Rudolph is included?",
+      opts: ["7 reindeer", "8 reindeer", "9 reindeer", "10 reindeer"],
+      ans: 2,
+      fact: "There are 8 classic reindeer from the 1823 poem plus Rudolph, making 9 in total."
+    },
+    {
+      q: "What are the traditional two colors of a classic candy cane?",
+      opts: ["Red and White", "Green and Gold", "Blue and Silver", "Red and Green"],
+      ans: 0,
+      fact: "Early sugar sticks were white; red stripes became popular on Christmas cards and decorations around 1900."
+    },
+    {
+      q: "Which Christmas song holds the Guinness World Record as the best-selling single of all time?",
+      opts: ["All I Want for Christmas Is You", "White Christmas", "Last Christmas", "Silent Night"],
+      ans: 1,
+      fact: "Bing Crosby's 'White Christmas' (1942) has sold an estimated 50 million physical copies worldwide."
+    },
+    {
+      q: "What holiday ballet features the Sugar Plum Fairy and the Mouse King?",
+      opts: ["Swan Lake", "The Nutcracker", "Sleeping Beauty", "Cinderella"],
+      ans: 1,
+      fact: "Pyotr Ilyich Tchaikovsky's 'The Nutcracker' premiered in St. Petersburg in December 1892."
+    },
+    {
+      q: "Who wrote the classic 1843 novella 'A Christmas Carol'?",
+      opts: ["Mark Twain", "Charles Dickens", "Jane Austen", "Oscar Wilde"],
+      ans: 1,
+      fact: "Charles Dickens wrote 'A Christmas Carol' in just six weeks in autumn 1843."
+    },
+    {
+      q: "What is the name of the grumpy green character who steals Christmas from Whoville?",
+      opts: ["The Grinch", "Scrooge", "Jack Frost", "Krampus"],
+      ans: 0,
+      fact: "Dr. Seuss published 'How the Grinch Stole Christmas!' in 1957."
+    },
+    {
+      q: "In Charles Dickens' 'A Christmas Carol', what was Ebenezer Scrooge's late business partner named?",
+      opts: ["Bob Cratchit", "Jacob Marley", "Tiny Tim", "Fred Hollywell"],
+      ans: 1,
+      fact: "Jacob Marley appears as a chain-bound ghost to warn Scrooge on Christmas Eve."
+    },
+    {
+      q: "What does 'Feliz Navidad' mean in English?",
+      opts: ["Happy New Year", "Merry Christmas", "Winter Peace", "Season's Greetings"],
+      ans: 1,
+      fact: "José Feliciano popularized the bilingual song 'Feliz Navidad' in 1970."
+    },
+    {
+      q: "Which soft drink company popularized the modern image of Santa Claus in a red-and-white suit in 1931?",
+      opts: ["Pepsi", "Coca-Cola", "Dr Pepper", "Schweppes"],
+      ans: 1,
+      fact: "Illustrator Haddon Sundblom painted Santa for Coca-Cola's holiday campaigns from 1931 to 1964."
+    },
+    {
+      q: "What hangs by the chimney with care so Santa can fill it with small gifts?",
+      opts: ["A lantern", "A Christmas stocking", "A wreath", "A tablecloth"],
+      ans: 1,
+      fact: "The stocking custom comes from a legend of St. Nicholas tossing gold coins down a chimney into drying socks."
+    },
+    {
+      q: "What berries are traditionally associated with holly sprigs on Christmas wreaths?",
+      opts: ["Blue berries", "Red berries", "Yellow berries", "Purple berries"],
+      ans: 1,
+      fact: "Bright red holly berries against glossy green leaves symbolize winter life and cheer."
+    },
+    {
+      q: "In the movie 'Elf', what are the four main food groups according to Buddy?",
+      opts: ["Cookies, pie, cocoa, turkey", "Candy, candy canes, candy corns, and syrup", "Cheese, ham, cocoa, gingerbread", "Fudge, apples, icing, waffles"],
+      ans: 1,
+      fact: "Will Ferrell's Buddy cheerfully declares those four sugary staples as elf essentials."
+    },
+    {
+      q: "What is Frosty the Snowman's nose made of in the classic song?",
+      opts: ["A carrot", "A button", "A cherry", "A pebble"],
+      ans: 1,
+      fact: "The song lyrics say Frosty had a corncob pipe, a button nose, and two eyes made out of coal."
+    },
+    {
+      q: "What brings Frosty the Snowman to life in the 1950 song?",
+      opts: ["A magic scarf", "An old silk hat", "A golden bell", "A snowflake wand"],
+      ans: 1,
+      fact: "There must have been some magic in that old silk hat they found!"
+    },
+    {
+      q: "In Australia, what season does Christmas Day fall in?",
+      opts: ["Winter", "Spring", "Summer", "Autumn"],
+      ans: 2,
+      fact: "Because Australia is in the Southern Hemisphere, December 25 happens right in the middle of summer!"
+    },
+    {
+      q: "Which country sends a giant Christmas tree to London's Trafalgar Square every year since 1947?",
+      opts: ["Sweden", "Norway", "Finland", "Denmark"],
+      ans: 1,
+      fact: "Oslo sends a towering Norwegian spruce to London as a thank-you for Britain's support during WWII."
+    },
+    {
+      q: "Which plant do people traditionally stand under to exchange a holiday kiss?",
+      opts: ["Pinecone", "Mistletoe", "Ivy", "Lavender"],
+      ans: 1,
+      fact: "Ancient Norse and Celtic traditions viewed mistletoe as a symbol of peace and goodwill."
+    },
+    {
+      q: "What date is Boxing Day celebrated in the UK, Canada, and Australia?",
+      opts: ["December 24", "December 26", "December 31", "January 1"],
+      ans: 1,
+      fact: "Historically, Boxing Day on December 26 was when servants and tradespeople received Christmas boxes of gifts."
+    },
+    {
+      q: "What are the three gifts brought by the Wise Men in the Nativity story?",
+      opts: ["Silver, spice, silk", "Gold, frankincense, and myrrh", "Diamonds, wine, bread", "Emerald, cedar, olive oil"],
+      ans: 1,
+      fact: "These three treasured gifts are described in the Gospel of Matthew."
+    },
+    {
+      q: "Who is the famous singer behind the 1994 holiday mega-hit 'All I Want for Christmas Is You'?",
+      opts: ["Whitney Houston", "Mariah Carey", "Celine Dion", "Christina Aguilera"],
+      ans: 1,
+      fact: "Mariah Carey co-wrote and co-produced the song with Walter Afanasieff in 1994."
+    },
+    {
+      q: "In which city does the famous Rockefeller Center Christmas tree stand each year?",
+      opts: ["Chicago", "Boston", "New York City", "Washington, D.C."],
+      ans: 2,
+      fact: "Construction workers first put up a small tree at Rockefeller Center during the Great Depression in 1931."
+    },
+    {
+      q: "What animated film follows a young boy riding a magical train to the North Pole on Christmas Eve?",
+      opts: ["Arthur Christmas", "The Polar Express", "Klaus", "Rise of the Guardians"],
+      ans: 1,
+      fact: "Based on Chris Van Allsburg's 1985 picture book, 'The Polar Express' debuted in theaters in 2004."
+    },
+    {
+      q: "In 'The Polar Express', what is the very first gift of Christmas?",
+      opts: ["A wooden train", "A silver sleigh bell", "A golden pocket watch", "A snow globe"],
+      ans: 1,
+      fact: "Only those who truly believe in the spirit of Christmas can hear the silver bell ring."
+    },
+    {
+      q: "In Japan, which fast-food chain has become a surprisingly popular Christmas Eve dinner tradition?",
+      opts: ["McDonald's", "KFC", "Burger King", "Subway"],
+      ans: 1,
+      fact: "Since KFC's 1974 'Kurisumasu ni wa Kentakkii' campaign, millions pre-order holiday buckets in Japan."
+    },
+    {
+      q: "What creamy spiced holiday drink is made with milk, cream, sugar, and whipped eggs?",
+      opts: ["Mulled cider", "Eggnog", "Horchata", "Wassail"],
+      ans: 1,
+      fact: "Eggnog evolved from a warm medieval British milk-and-ale drink called posset."
+    },
+    {
+      q: "Which Christmas carol starts with the line 'Silent night, holy night, all is calm, all is bright'?",
+      opts: ["O Holy Night", "Silent Night", "Hark! The Herald Angels Sing", "Away in a Manger"],
+      ans: 1,
+      fact: "Originally written in German as 'Stille Nacht', it was first performed in Austria on Christmas Eve 1818."
+    },
+    {
+      q: "What name is Santa Claus commonly called in the United Kingdom?",
+      opts: ["Kris Kringle", "Father Christmas", "Saint Nick", "Papa Noel"],
+      ans: 1,
+      fact: "Father Christmas originally appeared in 17th-century English folklore before merging with Santa Claus."
+    },
+    {
+      q: "How many ghosts visit Ebenezer Scrooge in 'A Christmas Carol' (including Jacob Marley)?",
+      opts: ["Two", "Three", "Four", "Five"],
+      ans: 2,
+      fact: "Jacob Marley visits first, followed by the Ghosts of Christmas Past, Present, and Yet to Come — four in total."
+    },
+    {
+      q: "Who says the famous line 'God bless us, every one!' in 'A Christmas Carol'?",
+      opts: ["Bob Cratchit", "Tiny Tim", "Scrooge", "Belle"],
+      ans: 1,
+      fact: "Young Tiny Tim Cratchit delivers the heartfelt closing toast."
+    },
+    {
+      q: "Which song includes the lyrics 'Rockin' around the Christmas tree at the Christmas party hop'?",
+      opts: ["Brenda Lee's Rockin' Around the Christmas Tree", "Jingle Bell Rock", "Sleigh Ride", "Holly Jolly Christmas"],
+      ans: 0,
+      fact: "Brenda Lee recorded this upbeat classic in 1958 when she was just 13 years old!"
+    },
+    {
+      q: "In Italy, who delivers sweets and gifts to children on the night of January 5 (Epiphany Eve)?",
+      opts: ["Santa Lucia", "La Befana", "Pere Noel", "Sinterklaas"],
+      ans: 1,
+      fact: "La Befana is a friendly folklore figure riding a broomstick who fills stockings with candy or coal."
+    },
+    {
+      q: "What U.S. state was the last to declare Christmas an official holiday in 1907?",
+      opts: ["Texas", "Oklahoma", "Alabama", "Alaska"],
+      ans: 1,
+      fact: "Oklahoma officially recognized Christmas when it became a state in 1907, though Alabama was first in 1836."
+    },
+    {
+      q: "Which fictional village in Finland is officially marketed as Santa Claus's hometown?",
+      opts: ["Helsinki", "Rovaniemi", "Tampere", "Oulu"],
+      ans: 1,
+      fact: "Rovaniemi in Finnish Lapland sits right on the Arctic Circle and attracts visitors year-round."
+    },
+    {
+      q: "What does the word 'Noel' originate from?",
+      opts: ["Old Norse for snow", "French/Latin word meaning birth", "Greek word for star", "German word for pine"],
+      ans: 1,
+      fact: "'Noël' stems from the Latin 'natalis', meaning birth."
+    },
+    {
+      q: "Which British monarch popularized Christmas trees across the English-speaking world in 1848?",
+      opts: ["Queen Anne", "Queen Victoria", "King George III", "Queen Elizabeth I"],
+      ans: 1,
+      fact: "A famous newspaper engraving of Queen Victoria and Prince Albert around a decorated tree sparked the craze."
+    },
+    {
+      q: "In the song 'Santa Claus Is Comin' to Town', what is Santa checking twice?",
+      opts: ["His sleigh", "His list", "His map", "His sack"],
+      ans: 1,
+      fact: "He's making a list and checking it twice — gonna find out who's naughty or nice!"
+    },
+    {
+      q: "What baked French Christmas dessert is shaped and frosted to resemble a wooden log?",
+      opts: ["Panettone", "Bûche de Noël", "Stollen", "Pavlova"],
+      ans: 1,
+      fact: "The chocolate sponge roll 'Bûche de Noël' (Yule log cake) celebrates an old winter hearth tradition."
+    },
+    {
+      q: "What sweet dome-shaped fruit bread is a beloved Christmas classic from Milan, Italy?",
+      opts: ["Croissant", "Panettone", "Challah", "Brioche"],
+      ans: 1,
+      fact: "Panettone is studded with raisins and candied citrus peel and takes days to ferment properly."
+    },
+    {
+      q: "What German Christmas bread is filled with dried fruit, nuts, and marzipan and dusted in powdered sugar?",
+      opts: ["Pretzel", "Stollen", "Pumpernickel", "Strudel"],
+      ans: 1,
+      fact: "Dresden holds a massive Stollen festival every December to celebrate this traditional loaf."
+    },
+    {
+      q: "Which poem begins 'Twas the night before Christmas, when all through the house'?",
+      opts: ["The Night Watch", "A Visit from St. Nicholas", "Winter Bells", "The Snowman"],
+      ans: 1,
+      fact: "Published anonymously in 1823, the poem is widely attributed to Clement Clarke Moore."
+    },
+    {
+      q: "In 'A Visit from St. Nicholas', not even which creature was stirring?",
+      opts: ["A cat", "A mouse", "A cricket", "A dog"],
+      ans: 1,
+      fact: "'Not a creature was stirring, not even a mouse.'"
+    },
+    {
+      q: "What kind of bird sits inside a pear tree in 'The Twelve Days of Christmas'?",
+      opts: ["A dove", "A partridge", "A robin", "A swan"],
+      ans: 1,
+      fact: "Day one begins with 'a partridge in a pear tree'!"
+    },
+    {
+      q: "On Day 5 of 'The Twelve Days of Christmas', what are the five golden items?",
+      opts: ["Five golden bells", "Five golden rings", "Five golden stars", "Five golden coins"],
+      ans: 1,
+      fact: "Music historians note the five golden rings may originally have referred to ring-necked pheasants!"
+    },
+    {
+      q: "In 'Rudolph the Red-Nosed Reindeer', which two reindeer are named right after Dasher and Dancer?",
+      opts: ["Comet and Cupid", "Prancer and Vixen", "Donner and Blitzen", "Vixen and Comet"],
+      ans: 1,
+      fact: "The song opens with: 'You know Dasher and Dancer and Prancer and Vixen, Comet and Cupid and Donner and Blitzen!'"
+    },
+    {
+      q: "Which reindeer's name comes right after Dasher in the classic holiday song?",
+      opts: ["Vixen", "Dancer", "Cupid", "Comet"],
+      ans: 1,
+      fact: "The eight names go: Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, and Blitzen."
+    },
+    {
+      q: "In 'Home Alone 2: Lost in New York', which luxury hotel does Kevin check into?",
+      opts: ["The Waldorf Astoria", "The Plaza Hotel", "The Ritz", "The St. Regis"],
+      ans: 1,
+      fact: "Kevin uses his dad's credit card to enjoy room service and ice cream sundaes at The Plaza Hotel."
+    },
+    {
+      q: "In 'How the Grinch Stole Christmas', what is the name of the Grinch's loyal dog?",
+      opts: ["Buster", "Max", "Rex", "Buddy"],
+      ans: 1,
+      fact: "Max bravely pulls the Grinch's sleigh down into Whoville wearing a single tied antler."
+    },
+    {
+      q: "What causes the Grinch's heart to grow three sizes at the end of the story?",
+      opts: ["Opening his own gifts", "Hearing the Whos still singing without presents", "Tasting roast beast", "Meeting Santa"],
+      ans: 1,
+      fact: "He realizes Christmas doesn't come from a store — perhaps it means a little bit more!"
+    },
+    {
+      q: "Which U.S. president was known for temporarily banning Christmas trees in the White House to protect forests?",
+      opts: ["Abraham Lincoln", "Theodore Roosevelt", "Woodrow Wilson", "Herbert Hoover"],
+      ans: 1,
+      fact: "Conservationist Teddy Roosevelt objected to cutting trees until his sons hid a small tree in a closet."
+    },
+    {
+      q: "Who invented electric Christmas tree string lights in 1882?",
+      opts: ["Nikola Tesla", "Edward H. Johnson", "Alexander Graham Bell", "Henry Ford"],
+      ans: 1,
+      fact: "Edward H. Johnson, an associate of Thomas Edison, hand-wired 80 red, white, and blue bulbs for his parlor tree."
+    },
+    {
+      q: "Which British duo released the 1984 hit Christmas song 'Last Christmas'?",
+      opts: ["Duran Duran", "Wham!", "Tears for Fears", "Pet Shop Boys"],
+      ans: 1,
+      fact: "George Michael wrote and produced 'Last Christmas' for Wham!, donating royalties to Ethiopian famine relief."
+    },
+    {
+      q: "What does the 'X' in 'Xmas' actually represent?",
+      opts: ["Unknown date", "The Greek letter Chi for Christ", "A crossing star", "Roman numeral ten"],
+      ans: 1,
+      fact: "In Greek, Christ begins with the letter X (Chi), making 'Xmas' an abbreviation dating back centuries."
+    },
+    {
+      q: "Which country celebrates the Giant Lantern Festival ('Ligligan Parul') every December?",
+      opts: ["Mexico", "Philippines", "Spain", "Brazil"],
+      ans: 1,
+      fact: "San Fernando in the Philippines is famous for dazzling 20-foot spinning kaleidoscopic parol lanterns."
+    },
+    {
+      q: "In Spain, how do people traditionally celebrate New Year's Eve after Christmas?",
+      opts: ["Smashing plates", "Eating 12 grapes at midnight", "Jumping in snow", "Ringing handbells"],
+      ans: 1,
+      fact: "Eating twelve lucky grapes — one for each clock chime at midnight — brings good luck for the 12 months."
+    },
+    {
+      q: "In Ukraine, what unusual ornament is hidden on a Christmas tree for good luck?",
+      opts: ["A tiny pickle", "A spider web ornament", "A silver spoon", "A paper boat"],
+      ans: 1,
+      fact: "Ukrainian folklore tells of a magical spider spinning silver and gold webs onto a poor widow's tree."
+    },
+    {
+      q: "What green ornament is hidden in some American Christmas trees for the finder to win an extra gift?",
+      opts: ["A glass frog", "A glass pickle", "A green feather", "An emerald leaf"],
+      ans: 1,
+      fact: "Whoever spots the hidden Christmas pickle ornament on Christmas morning gets an extra treat!"
+    },
+    {
+      q: "Which country has the world's longest Christmas season, starting celebrations in September?",
+      opts: ["Brazil", "Philippines", "Ireland", "Canada"],
+      ans: 1,
+      fact: "In the Philippines, Christmas carols and parol decorations begin appearing as early as the 'Ber' months!"
+    },
+    {
+      q: "What colorful paper tube snaps open with a pop at British Christmas dinners to reveal a joke and paper crown?",
+      opts: ["Party popper", "Christmas cracker", "Piñata", "Confetti horn"],
+      ans: 1,
+      fact: "London confectioner Tom Smith invented Christmas crackers in the late 1840s."
+    },
+    {
+      q: "What tiny baked pastries filled with dried fruit and spices are popular at Christmas in Britain?",
+      opts: ["Croissants", "Mince pies", "Macarons", "Churros"],
+      ans: 1,
+      fact: "Today's mince pies are sweet fruit-and-spice treats rather than savory meat pies."
+    },
+    {
+      q: "Which song was the first song ever broadcast from space in December 1965?",
+      opts: ["Silent Night", "Jingle Bells", "Joy to the World", "White Christmas"],
+      ans: 1,
+      fact: "Gemini 6 astronauts Wally Schirra and Tom Stafford surprised Mission Control using a tiny harmonica and sleigh bells."
+    },
+    {
+      q: "What famous truce occurred along the Western Front on Christmas Day in 1914?",
+      opts: ["The Alpine Ceasefire", "The Christmas Truce", "The Winter Pact", "The Snow Treaty"],
+      ans: 1,
+      fact: "British and German soldiers sang carols across the trenches and even played impromptu football matches."
+    },
+    {
+      q: "Who commissioned and sent the very first commercial printed Christmas card in 1843?",
+      opts: ["Queen Victoria", "Sir Henry Cole", "Charles Dickens", "Prince Albert"],
+      ans: 1,
+      fact: "Sir Henry Cole commissioned artist John Callcott Horsley to design 1,000 Christmas cards in London in 1843."
+    },
+    {
+      q: "In the 1946 film 'It's a Wonderful Life', what happens every time a bell rings?",
+      opts: ["Santa laughs", "An angel gets his wings", "Snow begins falling", "A wish comes true"],
+      ans: 1,
+      fact: "Zuzu Bailey reminds George: 'Every time a bell rings, an angel gets his wings!'"
+    },
+    {
+      q: "What is the main town where 'It's a Wonderful Life' takes place?",
+      opts: ["Bedford Falls", "Springfield", "Whoville", "Mayberry"],
+      ans: 0,
+      fact: "Seneca Falls in New York celebrates its real-life inspiration for Bedford Falls every December."
+    },
+    {
+      q: "In 'The Nightmare Before Christmas', who is the Pumpkin King of Halloween Town?",
+      opts: ["Oogie Boogie", "Jack Skellington", "Victor Van Dort", "Zero"],
+      ans: 1,
+      fact: "Tim Burton's 'The Nightmare Before Christmas' (1993) bridges both Halloween and Christmas!"
+    },
+    {
+      q: "What is the name of Jack Skellington's ghost dog with a glowing pumpkin nose?",
+      opts: ["Sparky", "Zero", "Shadow", "Casper"],
+      ans: 1,
+      fact: "Zero's glowing nose helps guide Jack's skeleton sleigh through the fog!"
+    },
+    {
+      q: "Which holiday song starts with the words 'You better watch out, you better not cry'?",
+      opts: ["Frosty the Snowman", "Santa Claus Is Comin' to Town", "Jingle Bell Rock", "Winter Wonderland"],
+      ans: 1,
+      fact: "Eddie Cantor first performed 'Santa Claus Is Comin' to Town' on radio in November 1934."
+    },
+    {
+      q: "In the classic carol 'Deck the Halls', what do we deck the halls with?",
+      opts: ["Boughs of holly", "Garlands of cedar", "Tinsel and stars", "Golden ribbons"],
+      ans: 0,
+      fact: "'Deck the halls with boughs of holly, fa-la-la-la-la, la-la-la-la!'"
+    },
+    {
+      q: "What kind of weather does the song 'Let It Snow! Let It Snow! Let It Snow!' describe outside?",
+      opts: ["Warm and breezy", "Frightful", "Drizzling", "Clear and starry"],
+      ans: 1,
+      fact: "Funny enough, Sammy Cahn and Jule Styne wrote it during a California heatwave in July 1945!"
+    },
+    {
+      q: "What flavor is most strongly associated with classic holiday gingerbread cookies?",
+      opts: ["Peppermint", "Ginger, cinnamon, and molasses", "Vanilla and lemon", "Almond and cardamom"],
+      ans: 1,
+      fact: "Warm spices like ginger, cloves, nutmeg, and dark molasses give gingerbread its unmistakable aroma."
+    },
+    {
+      q: "Which spice did medieval cooks sprinkle heavily into mulled wine and wassail during Yule?",
+      opts: ["Oregano", "Cinnamon", "Paprika", "Turmeric"],
+      ans: 1,
+      fact: "Cinnamon, cloves, and star anise have scented winter beverages for centuries."
+    },
+    {
+      q: "In the 1964 stop-motion special 'Rudolph the Red-Nosed Reindeer', what does the elf Hermey want to be?",
+      opts: ["A toy baker", "A dentist", "A pilot", "A musician"],
+      ans: 1,
+      fact: "Hermey leaves Santa's workshop to follow his dream of becoming a dentist!"
+    },
+    {
+      q: "What kind of toy does Ralphie desperately want for Christmas in 'A Christmas Story'?",
+      opts: ["A train set", "A Red Ryder BB gun", "A bicycle", "A chemistry kit"],
+      ans: 1,
+      fact: "Everyone keeps warning Ralphie: 'You'll shoot your eye out!'"
+    },
+    {
+      q: "In 'A Christmas Story', what unusual lamp does Ralphie's father win as a 'major award'?",
+      opts: ["A crystal chandelier", "A leg lamp", "A neon Santa sign", "A brass globe lamp"],
+      ans: 1,
+      fact: "The glowing fishnet-stocking leg lamp in the front window became an icon of holiday comedy."
+    },
+    {
+      q: "What holiday drink is traditionally warmed and shared while singing door-to-door in old English custom?",
+      opts: ["Wassail", "Root beer", "Lemonade", "Iced tea"],
+      ans: 0,
+      fact: "'Here we come a-wassailing' refers to sharing warm spiced cider and good wishes ('waes hael' = be well)."
+    },
+    {
+      q: "What are the two colors of traditional Christmas poinsettia leaves?",
+      opts: ["Blue and white", "Red and green", "Orange and gold", "Pink and purple"],
+      ans: 1,
+      fact: "The bright red parts of a poinsettia are actually modified leaves called bracts surrounding tiny yellow flowers."
+    },
+    {
+      q: "Who is the lead reindeer known for having a shiny red nose?",
+      opts: ["Dasher", "Rudolph", "Comet", "Prancer"],
+      ans: 1,
+      fact: "Rudolph's glowing nose helps guide Santa's sleigh through foggy Christmas Eve weather."
+    },
+    {
+      q: "Which famous holiday song begins with 'Chestnuts roasting on an open fire'?",
+      opts: ["Silver Bells", "The Christmas Song", "Have Yourself a Merry Little Christmas", "It's Beginning to Look a Lot Like Christmas"],
+      ans: 1,
+      fact: "Written by Bob Wells and Mel Tormé in 1945, Nat King Cole recorded the iconic version."
+    },
+    {
+      q: "What shiny decoration, originally made from thin strips of silver in Germany, drapes over tree branches?",
+      opts: ["Tinsel", "Velvet", "Lace", "Foil stars"],
+      ans: 0,
+      fact: "True silver tinsel invented in Nuremberg in 1610 tarnished over time, so modern versions use plastic."
+    },
+    {
+      q: "In Sweden, what straw animal figure is built every December as a giant Christmas landmark in Gävle?",
+      opts: ["A straw reindeer", "A straw goat (Yule Goat)", "A straw bear", "A straw horse"],
+      ans: 1,
+      fact: "The Yule Goat (Julbocken) is a centuries-old Nordic symbol of the winter holidays."
+    },
+    {
+      q: "In Iceland, how many mischievous Yule Lads visit children across the 13 nights before Christmas?",
+      opts: ["5", "9", "13", "24"],
+      ans: 2,
+      fact: "Thirteen quirky brothers — including Spoon-Licker and Door-Slammer — leave treats or potatoes in shoes!"
+    },
+    {
+      q: "What calendar has 24 numbered little doors counting down the days of December until Christmas?",
+      opts: ["Lunar calendar", "Advent calendar", "Julian calendar", "Solstice wheel"],
+      ans: 1,
+      fact: "German Lutherans began counting down Advent with chalk marks and paper doors in the 19th century."
+    },
+    {
+      q: "In which country is a giant Christmas meal often called 'Nochebuena' on December 24?",
+      opts: ["Spain and Latin American countries", "Norway", "Japan", "Greece"],
+      ans: 0,
+      fact: "'Nochebuena' (The Good Night) is a joyful late-night family feast on Christmas Eve."
+    },
+    {
+      q: "What fruit was once considered a prized treat placed inside the toe of a Christmas stocking?",
+      opts: ["A banana", "An orange", "A mango", "A pineapple"],
+      ans: 1,
+      fact: "Fresh winter oranges were rare luxuries in cold climates and symbolized the gold coins of St. Nicholas."
+    },
+    {
+      q: "In the movie 'Klaus' (2019), what is Jesper's job before he meets the mysterious toymaker?",
+      opts: ["A baker", "A postman", "A train conductor", "A carpenter"],
+      ans: 1,
+      fact: "Jesper is a reluctant postman sent to the frozen island town of Smeerensburg."
+    },
+    {
+      q: "Which famous classical composer wrote 'Hallelujah Chorus' from 'Messiah', often performed at Christmas?",
+      opts: ["Mozart", "George Frideric Handel", "Beethoven", "Vivaldi"],
+      ans: 1,
+      fact: "Handel composed 'Messiah' in 1741 in just 24 days."
+    },
+    {
+      q: "What U.S. town in Indiana has a real post office that stamps thousands of holiday letters every year?",
+      opts: ["North Pole", "Santa Claus", "Snowflake", "Bethlehem"],
+      ans: 1,
+      fact: "Santa Claus, Indiana has the world's only post office carrying that name, receiving over 400,000 letters a season."
+    },
+    {
+      q: "How do the North American Aerospace Defense Command (NORAD) volunteers celebrate every December 24?",
+      opts: ["Cooking turkeys", "Tracking Santa's sleigh live", "Launching weather balloons", "Lighting bonfires"],
+      ans: 1,
+      fact: "NORAD Tracks Santa started by accident in 1955 when a child dialed a misprinted department store phone number!"
+    },
+    {
+      q: "What tiny shiny paper shapes are thrown in celebration when unwrapping holiday surprises?",
+      opts: ["Confetti", "Sawdust", "Gravel", "Wool"],
+      ans: 0,
+      fact: "Confetti gets its name from Italian festive sweets originally tossed during carnivals."
+    },
+    {
+      q: "What evergreen tree species is most commonly grown on Christmas tree farms in North America?",
+      opts: ["Oak and Maple", "Fraser Fir and Douglas Fir", "Palm and Birch", "Willow and Elm"],
+      ans: 1,
+      fact: "Fraser Firs hold their soft needles exceptionally well and have a fresh citrus-pine scent."
+    },
+    {
+      q: "In Christmas baking, what spiced dough is rolled flat and assembled with icing into miniature houses?",
+      opts: ["Shortcrust", "Gingerbread", "Sourdough", "Puff pastry"],
+      ans: 1,
+      fact: "Decorated gingerbread houses became hugely popular in Germany after the Brothers Grimm published 'Hansel and Gretel'."
+    },
+    {
+      q: "Which reindeer shares a name with the Roman god of love?",
+      opts: ["Comet", "Cupid", "Vixen", "Blitzen"],
+      ans: 1,
+      fact: "Cupid takes flight right alongside Comet in Santa's famous reindeer team."
+    },
+    {
+      q: "What song claims 'The best way to spread Christmas cheer is singing loud for all to hear'?",
+      opts: ["The movie 'Elf'", "The Polar Express", "White Christmas", "Home Alone"],
+      ans: 0,
+      fact: "Buddy the Elf delivers that cheerful motto while decorating Gimbels department store!"
+    },
+    {
+      q: "Which popular holiday tune mentions 'City sidewalks, busy sidewalks, dressed in holiday style'?",
+      opts: ["Silver Bells", "Winter Wonderland", "Sleigh Ride", "Blue Christmas"],
+      ans: 0,
+      fact: "Jay Livingston and Ray Evans wrote 'Silver Bells' in 1950, originally calling it 'Tinkle Bells'."
+    },
+    {
+      q: "What shape of ornament traditionally crowns the very top of a Christmas tree?",
+      opts: ["A snowflake or pumpkin", "A star or an angel", "A bell or boot", "A clock or key"],
+      ans: 1,
+      fact: "Tree toppers traditionally feature either a glowing Star of Bethlehem or a herald angel."
+    },
+    {
+      q: "In 'Jingle Bells', what kind of sleigh is mentioned in the chorus?",
+      opts: ["A golden carriage", "A one-horse open sleigh", "A four-reindeer sled", "A silver wagon"],
+      ans: 1,
+      fact: "'Oh what fun it is to ride in a one-horse open sleigh!'"
+    },
+    {
+      q: "What does 'Santa' mean in Spanish and Italian?",
+      opts: ["Winter", "Saint / Holy", "Happy", "Snow"],
+      ans: 1,
+      fact: "'Santa' is derived from 'Sanctus', meaning holy or saint, referring to Saint Nicholas."
+    },
+    {
+      q: "In Greece, what decorated object was historically illuminated alongside trees to honor seafarers at Christmas?",
+      opts: ["Wooden model boats (Karavaki)", "Clay violins", "Paper kites", "Iron lanterns"],
+      ans: 0,
+      fact: "Illuminated 'karavaki' toy boats symbolize safe journeys home for sailors during the holidays."
+    },
+    {
+      q: "Which holiday song includes 'Walking in a winter wonderland'?",
+      opts: ["Sleigh Ride", "Winter Wonderland", "Let It Snow", "Frosty the Snowman"],
+      ans: 1,
+      fact: "Written in 1934 by Felix Bernard and Richard B. Smith, it mentions Parson Brown and a snowman."
+    },
+    {
+      q: "What sweet white fluffy treat is often floated on top of hot chocolate at Christmas?",
+      opts: ["Marshmallows", "Popcorn", "Croutons", "Pretzels"],
+      ans: 0,
+      fact: "Warm cocoa topped with mini marshmallows or whipped cream is a classic winter comfort drink."
+    },
+    {
+      q: "How many sides does a natural ice crystal snowflake almost always have?",
+      opts: ["4 sides", "5 sides", "6 sides", "8 sides"],
+      ans: 2,
+      fact: "Because of how water molecules bond when freezing, snow crystals grow in six-sided hexagonal symmetry."
+    },
+    {
+      q: "Which animated movie tells the story of Santa's clumsy son delivering one last forgotten bicycle?",
+      opts: ["Arthur Christmas", "Klaus", "Rise of the Guardians", "Frozen"],
+      ans: 0,
+      fact: "Aardman Animations released 'Arthur Christmas' in 2011 celebrating the spirit behind every single gift."
+    },
+    {
+      q: "In 'The Twelve Days of Christmas', what are on Day 7?",
+      opts: ["Seven geese a-laying", "Seven swans a-swimming", "Seven maids a-milking", "Seven lords a-leaping"],
+      ans: 1,
+      fact: "Day 6 has geese a-laying, and Day 7 brings seven swans a-swimming!"
+    },
+    {
+      q: "Who originally sang the 1957 rock-and-roll classic 'Jingle Bell Rock'?",
+      opts: ["Elvis Presley", "Bobby Helms", "Chuck Berry", "Buddy Holly"],
+      ans: 1,
+      fact: "Bobby Helms' bright electric-guitar track has remained a holiday radio staple for nearly 70 years."
+    },
+    {
+      q: "What color suit did Father Christmas often wear in older 19th-century illustrations before red became universal?",
+      opts: ["Pink", "Green", "Orange", "Neon yellow"],
+      ans: 1,
+      fact: "Victorian cards frequently showed Father Christmas in evergreen robes crowned with holly."
+    },
+    {
+      q: "In Poland, how many traditional meatless dishes are served on Christmas Eve ('Wigilia')?",
+      opts: ["5 dishes", "7 dishes", "12 dishes", "20 dishes"],
+      ans: 2,
+      fact: "The twelve Wigilia dishes represent the twelve months of the year (and the twelve apostles)."
+    },
+    {
+      q: "What is the shortest day of the year in the Northern Hemisphere, arriving just days before Christmas?",
+      opts: ["Vernal Equinox", "Winter Solstice", "Autumnal Equinox", "Midwinter Moon"],
+      ans: 1,
+      fact: "The Winter Solstice usually falls on December 21 or 22, bringing cozy long nights for holiday lights."
+    },
+    {
+      q: "Which fictional reindeer was initially barred from joining 'any reindeer games'?",
+      opts: ["Vixen", "Rudolph", "Comet", "Cupid"],
+      ans: 1,
+      fact: "The other reindeer laughed and called him names — until Santa asked Rudolph to guide the sleigh!"
+    },
+    {
+      q: "What sweet dessert topped with whipped cream and fresh fruit is a beloved Christmas finale in New Zealand and Australia?",
+      opts: ["Tiramisu", "Pavlova", "Baklava", "Crème brûlée"],
+      ans: 1,
+      fact: "Crisp meringue Pavlova topped with berries and kiwifruit is ideal for warm Southern Hemisphere Christmases."
     }
   ];
 
+  const ROUND_SIZE = 10;
   const quizView = document.getElementById('quizView');
   const resultView = document.getElementById('resultView');
   const qCounter = document.getElementById('qCounter');
@@ -202,15 +866,52 @@
   const copyScoreBtn = document.getElementById('copyScoreBtn');
   const playAgainBtn = document.getElementById('playAgainBtn');
 
+  const letters = ['A', 'B', 'C', 'D'];
+  let deckQueue = [];
+  let roundQuestions = [];
   let current = 0;
   let score = 0;
-  const letters = ['A', 'B', 'C', 'D'];
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function refillDeck() {
+    const indices = Array.from({ length: QUESTIONS.length }, (_, i) => i);
+    deckQueue = shuffleArray(indices);
+  }
+
+  function buildRound() {
+    if (deckQueue.length < ROUND_SIZE) {
+      refillDeck();
+    }
+    const pickedIndices = deckQueue.splice(0, ROUND_SIZE);
+    roundQuestions = pickedIndices.map((idx) => {
+      const orig = QUESTIONS[idx];
+      // Shuffle option order while preserving the correct answer index
+      const indexedOpts = orig.opts.map((text, i) => ({ text, isCorrect: i === orig.ans }));
+      const shuffledOpts = shuffleArray(indexedOpts);
+      return {
+        q: orig.q,
+        opts: shuffledOpts.map((o) => o.text),
+        ans: shuffledOpts.findIndex((o) => o.isCorrect),
+        fact: orig.fact
+      };
+    });
+    current = 0;
+    score = 0;
+  }
 
   function renderQuestion() {
-    const item = QUESTIONS[current];
-    qCounter.textContent = `Question ${current + 1} / ${QUESTIONS.length}`;
+    const item = roundQuestions[current];
+    qCounter.textContent = `Question ${current + 1} / ${roundQuestions.length}`;
     scoreDisplay.textContent = score;
-    progressBar.style.width = `${(current / QUESTIONS.length) * 100}%`;
+    progressBar.style.width = `${(current / roundQuestions.length) * 100}%`;
     qText.textContent = item.q;
     factBox.classList.remove('show');
     factBox.textContent = '';
@@ -221,13 +922,13 @@
       const btn = document.createElement('button');
       btn.className = 'opt';
       btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${optText}</span>`;
-      btn.addEventListener('click', () => handleAnswer(idx, btn));
+      btn.addEventListener('click', () => handleAnswer(idx));
       optionsBox.appendChild(btn);
     });
   }
 
   function handleAnswer(selectedIdx) {
-    const item = QUESTIONS[current];
+    const item = roundQuestions[current];
     const buttons = optionsBox.querySelectorAll('.opt');
     buttons.forEach((b, i) => {
       b.disabled = true;
@@ -242,17 +943,17 @@
 
     factBox.textContent = item.fact;
     factBox.classList.add('show');
-    nextBtn.textContent = current === QUESTIONS.length - 1 ? 'See My Final Score 🎉' : 'Next Question →';
+    nextBtn.textContent = current === roundQuestions.length - 1 ? 'See My Final Score 🎉' : 'Next Question →';
     nextBtn.classList.remove('hidden');
   }
 
   function showResults() {
     quizView.style.display = 'none';
     resultView.classList.add('show');
-    finalScoreText.textContent = `${score} / ${QUESTIONS.length}`;
+    finalScoreText.textContent = `${score} / ${roundQuestions.length}`;
 
     let rank = 'Christmas Rookie ❄️';
-    let desc = 'Still warming up your holiday spirit — try again to boost your festive trivia score!';
+    let desc = 'Still warming up your holiday spirit — play another round of 10 fresh questions!';
     if (score >= 9) {
       rank = 'Santa’s Head Elf 🏆';
       desc = 'Incredible! You know almost everything about Christmas history, traditions, and trivia.';
@@ -261,12 +962,12 @@
       desc = 'Well done! You have solid Christmas knowledge and great holiday cheer.';
     } else if (score >= 4) {
       rank = 'Snowflake Explorer ☃️';
-      desc = 'Pretty good! Play once more and see if you can reach Santa’s Head Elf rank.';
+      desc = 'Pretty good! Play another round with fresh questions and aim for Santa’s Head Elf rank.';
     }
     rankTitle.textContent = rank;
     rankDesc.textContent = desc;
 
-    const msg = `🎄 I scored ${score}/${QUESTIONS.length} (${rank}) on the Christmas Trivia Quiz! Think you can beat me? ${window.location.href}`;
+    const msg = `🎄 I scored ${score}/${roundQuestions.length} (${rank}) on the Christmas Trivia Quiz! Think you can beat me? ${window.location.href}`;
     waShare.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
     copyScoreBtn.onclick = () => {
       navigator.clipboard.writeText(msg).then(() => {
@@ -278,18 +979,19 @@
 
   nextBtn.addEventListener('click', () => {
     current++;
-    if (current < QUESTIONS.length) renderQuestion();
+    if (current < roundQuestions.length) renderQuestion();
     else showResults();
   });
 
   playAgainBtn.addEventListener('click', () => {
-    current = 0;
-    score = 0;
+    buildRound();
     resultView.classList.remove('show');
     quizView.style.display = 'block';
     renderQuestion();
   });
 
+  refillDeck();
+  buildRound();
   renderQuestion();
 })();
 </script>
