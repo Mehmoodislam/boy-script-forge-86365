@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://freeimageprompt.com/wallpapers/aesthetic-blue-pastel-iphone-wallpapers</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -399,6 +399,30 @@
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://freeimageprompt.com/games/catch-the-christmas-gifts</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://freeimageprompt.com/games/open-your-christmas-gift</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://freeimageprompt.com/games/christmas-quiz</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://freeimageprompt.com/games/christmas-memory-game</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
 </urlset>

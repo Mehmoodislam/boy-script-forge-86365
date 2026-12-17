@@ -57,6 +57,30 @@ export const wallpaperPacks: WallpaperPack[] = [
                 src: "/assets/03.jpg",
                 alt: "Blooming white cherry blossom tree branches against a vibrant clear blue sky",
                 resolution: "HD Vertical Lockscreen"
+            },
+            {
+                id: "04",
+                title: "Pink Cherry Blossom Tunnel Wooden Boardwalk Wallpaper",
+                filename: "pink-cherry-blossom-tunnel-boardwalk-wallpaper.jpg",
+                src: "/assets/fllower01.jpg",
+                alt: "Pink cherry blossom trees arching over a wooden boardwalk covered in fallen petals beside rocks",
+                resolution: "HD Vertical Lockscreen"
+            },
+            {
+                id: "05",
+                title: "Lush Pink Flower Archway Garden Bridge Wallpaper",
+                filename: "pink-flower-archway-garden-bridge-wallpaper.jpg",
+                src: "/assets/flower02.jpg",
+                alt: "Blooming pink flowers framing a wooden garden walkway with green foliage and petals on the path",
+                resolution: "HD Vertical Lockscreen"
+            },
+            {
+                id: "06",
+                title: "Riverside Pink Cherry Blossoms & Calm Blue Water Wallpaper",
+                filename: "riverside-pink-cherry-blossoms-blue-water-wallpaper.jpg",
+                src: "/assets/flower03.jpg",
+                alt: "Soft pink cherry blossoms hanging over tranquil blue water and a lakeside wooden boardwalk",
+                resolution: "HD Vertical Lockscreen"
             }
         ]
     }

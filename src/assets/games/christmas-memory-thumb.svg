@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 768" width="1280" height="768">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#071B33"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="768" fill="url(#bg4)"/>
+  <!-- Cards Row -->
+  <rect x="250" y="160" width="170" height="210" rx="22" fill="#C62828" stroke="#F5C542" stroke-width="6"/>
+  <rect x="450" y="160" width="170" height="210" rx="22" fill="#fef3c7" stroke="#F5C542" stroke-width="6"/>
+  <rect x="650" y="160" width="170" height="210" rx="22" fill="#fef3c7" stroke="#22c55e" stroke-width="6"/>
+  <rect x="850" y="160" width="170" height="210" rx="22" fill="#C62828" stroke="#F5C542" stroke-width="6"/>
+  <!-- Tree / Star accents -->
+  <polygon points="535,215 585,310 485,310" fill="#14532D"/>
+  <polygon points="735,215 785,310 685,310" fill="#14532D"/>
+  <circle cx="335" cy="265" r="24" fill="#F5C542"/>
+  <circle cx="935" cy="265" r="24" fill="#F5C542"/>
+  <text x="640" y="545" text-anchor="middle" font-family="Trebuchet MS, Segoe UI, sans-serif" font-size="66" font-weight="900" fill="#FFFFFF">Christmas <tspan fill="#F5C542">Memory Match</tspan></text>
+  <text x="640" y="610" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="30" font-weight="700" fill="#cbd5e1">Match Festive Pairs · 4x3 · 4x4 · 5x4</text>
+</svg>

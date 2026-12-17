@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Christmas Memory Match</title>
+<style>
+  :root{
+    --red:#C62828;
+    --green:#14532D;
+    --gold:#F5C542;
+    --navy:#071B33;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{
+    margin:0;min-height:100%;
+    background:radial-gradient(circle at 50% 15%,#163a66,var(--navy) 82%);
+    color:#fff;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:14px;user-select:none;-webkit-user-select:none;
+  }
+  .wrap{width:min(96vw,540px);text-align:center}
+  h1{margin:0 0 6px;font-size:26px;line-height:1.15}
+  h1 span{color:var(--gold)}
+  .sub{margin:0 0 14px;font-size:13px;color:#cbd5e1}
+
+  .controls{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+    padding:10px 14px;border-radius:16px;margin-bottom:14px;
+    background:rgba(10,30,56,.85);border:1.5px solid rgba(245,197,66,.35);
+  }
+  .stats{display:flex;gap:14px;font-size:13px;font-weight:700}
+  .stats b{color:var(--gold);font-size:15px;font-variant-numeric:tabular-nums}
+  .diff-btns{display:flex;gap:6px;align-items:center}
+  .pill-btn{
+    padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.07);color:#fff;font-size:12px;font-weight:700;cursor:pointer;
+  }
+  .pill-btn.active{background:var(--red);border-color:var(--gold);color:#fff}
+  .pill-btn:hover{filter:brightness(1.1)}
+
+  .grid{
+    display:grid;gap:10px;margin:0 auto;perspective:900px;
+  }
+  .card{
+    position:relative;aspect-ratio:1/1;cursor:pointer;border:0;padding:0;background:none;
+    transform-style:preserve-3d;transition:transform .42s cubic-bezier(.25,.8,.25,1);
+  }
+  .card.flipped,.card.matched{transform:rotateY(180deg)}
+  .card.matched{cursor:default}
+  .face{
+    position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 18px rgba(0,0,0,.35);
+  }
+  .front{
+    background:linear-gradient(145deg,#d32f2f,#8b1515);
+    border:2px solid rgba(245,197,66,.65);
+    font-size:24px;color:var(--gold);
+  }
+  .back{
+    transform:rotateY(180deg);
+    background:linear-gradient(145deg,#fffbeb,#fef3c7);
+    border:2.5px solid var(--gold);
+    font-size:clamp(26px,6vw,40px);
+  }
+  .card.matched .back{
+    background:linear-gradient(145deg,#dcfce7,#bbf7d0);
+    border-color:#22c55e;
+  }
+
+  .win-banner{
+    display:none;margin-top:16px;padding:18px;border-radius:20px;
+    background:rgba(20,83,45,.88);border:2px solid var(--gold);
+    box-shadow:0 14px 30px rgba(0,0,0,.45);
+  }
+  .win-banner.show{display:block}
+  .win-banner h2{margin:0 0 6px;font-size:22px;color:var(--gold)}
+  .win-banner p{margin:0 0 14px;font-size:14px;color:#ecfdf5}
+  .restart-btn{
+    padding:11px 22px;border:0;border-radius:12px;cursor:pointer;
+    background:linear-gradient(135deg,#e53935,var(--red));color:#fff;
+    font-size:14px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.3);
+  }
+  @media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🎄 Christmas <span>Memory Match</span></h1>
+    <p class="sub">Flip the holiday cards and match all festive pairs in as few moves as possible!</p>
+
+    <div class="controls">
+      <div class="stats">
+        <span>Moves: <b id="movesVal">0</b></span>
+        <span>Time: <b id="timeVal">0s</b></span>
+        <span>Pairs: <b id="pairsVal">0/8</b></span>
+      </div>
+      <div class="diff-btns">
+        <button class="pill-btn" data-size="12">4×3</button>
+        <button class="pill-btn active" data-size="16">4×4</button>
+        <button class="pill-btn" data-size="20">5×4</button>
+        <button class="pill-btn" id="restartBtn" title="Restart">↻</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="win-banner" id="winBanner" aria-live="polite">
+      <h2>🎅 Merry Christmas — You Won!</h2>
+      <p id="winSummary"></p>
+      <button class="restart-btn" id="playAgainBtn">Play Again</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const ICONS = ['🎅', '🎄', '🎁', '⛄', '🦌', '🔔', '🌟', '🍪', '❄️', '🧦'];
+  const grid = document.getElementById('grid');
+  const movesVal = document.getElementById('movesVal');
+  const timeVal = document.getElementById('timeVal');
+  const pairsVal = document.getElementById('pairsVal');
+  const winBanner = document.getElementById('winBanner');
+  const winSummary = document.getElementById('winSummary');
+
+  let totalCards = 16;
+  let cards = [];
+  let flipped = [];
+  let matchedCount = 0;
+  let moves = 0;
+  let seconds = 0;
+  let timerId = null;
+  let locked = false;
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function startTimer() {
+    if (timerId) return;
+    timerId = setInterval(() => {
+      seconds++;
+      timeVal.textContent = seconds + 's';
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function setupBoard() {
+    stopTimer();
+    flipped = [];
+    matchedCount = 0;
+    moves = 0;
+    seconds = 0;
+    locked = false;
+
+    const pairsNeeded = totalCards / 2;
+    movesVal.textContent = '0';
+    timeVal.textContent = '0s';
+    pairsVal.textContent = `0/${pairsNeeded}`;
+    winBanner.classList.remove('show');
+
+    const cols = totalCards === 20 ? 5 : 4;
+    grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    grid.style.maxWidth = totalCards === 20 ? '500px' : '420px';
+
+    const pool = ICONS.slice(0, pairsNeeded);
+    const deck = shuffle([...pool, ...pool]);
+    grid.innerHTML = '';
+    cards = [];
+
+    deck.forEach((icon, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'card';
+      btn.setAttribute('aria-label', 'Holiday Memory Card');
+      btn.innerHTML = `
+        <div class="face front">❄️</div>
+        <div class="face back">${icon}</div>
+      `;
+      btn.addEventListener('click', () => flipCard(btn, icon));
+      grid.appendChild(btn);
+      cards.push(btn);
+    });
+  }
+
+  function flipCard(btn, icon) {
+    if (locked || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
+    startTimer();
+    btn.classList.add('flipped');
+    flipped.push({ btn, icon });
+
+    if (flipped.length === 2) {
+      moves++;
+      movesVal.textContent = moves;
+      const [first, second] = flipped;
+      if (first.icon === second.icon) {
+        first.btn.classList.add('matched');
+        second.btn.classList.add('matched');
+        matchedCount++;
+        const pairsNeeded = totalCards / 2;
+        pairsVal.textContent = `${matchedCount}/${pairsNeeded}`;
+        flipped = [];
+
+        if (matchedCount === pairsNeeded) {
+          stopTimer();
+          winSummary.textContent = `You matched all ${pairsNeeded} Christmas pairs in ${moves} moves and ${seconds} seconds!`;
+          winBanner.classList.add('show');
+        }
+      } else {
+        locked = true;
+        setTimeout(() => {
+          first.btn.classList.remove('flipped');
+          second.btn.classList.remove('flipped');
+          flipped = [];
+          locked = false;
+        }, 700);
+      }
+    }
+  }
+
+  document.querySelectorAll('.pill-btn[data-size]').forEach((b) => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.pill-btn[data-size]').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+      totalCards = parseInt(b.dataset.size, 10);
+      setupBoard();
+    });
+  });
+
+  document.getElementById('restartBtn').addEventListener('click', setupBoard);
+  document.getElementById('playAgainBtn').addEventListener('click', setupBoard);
+
+  setupBoard();
+})();
+</script>
+</body>
+</html>

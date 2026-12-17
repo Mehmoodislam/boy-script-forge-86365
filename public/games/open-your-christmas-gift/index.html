@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Open Your Christmas Gift</title>
+<style>
+  :root{
+    --red:#C62828;
+    --green:#14532D;
+    --gold:#F5C542;
+    --navy:#071B33;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{
+    margin:0;min-height:100%;overflow-x:hidden;
+    background:radial-gradient(circle at 50% 20%,#163b66,var(--navy) 80%);
+    color:#fff;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+  .snow-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+  .flake{
+    position:absolute;top:-10px;background:#fff;border-radius:50%;opacity:.65;
+    animation:fall linear infinite;
+  }
+  @keyframes fall{to{transform:translateY(105vh)}}
+  @media(prefers-reduced-motion:reduce){.flake{animation:none}.gift-wrap{animation:none!important}}
+
+  .stage{
+    position:relative;z-index:10;width:min(94vw,500px);text-align:center;
+    background:rgba(12,35,64,.82);backdrop-filter:blur(10px);
+    border:2px solid rgba(245,197,66,.45);border-radius:28px;
+    padding:30px 22px;box-shadow:0 24px 60px rgba(0,0,0,.55);
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;
+    background:rgba(20,83,45,.55);border:1px solid rgba(110,231,183,.35);
+    font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#d1fae5;
+    margin-bottom:12px;
+  }
+  h1{margin:0 0 8px;font-size:28px;line-height:1.15}
+  h1 span{color:var(--gold)}
+  .subtitle{margin:0 0 24px;font-size:14px;color:#cbd5e1;line-height:1.5}
+
+  .gift-zone{
+    min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    margin-bottom:18px;
+  }
+  .gift-btn{
+    background:none;border:0;cursor:pointer;padding:12px;outline:none;
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+  }
+  .gift-wrap{
+    position:relative;width:140px;height:132px;
+    animation:float 2.4s ease-in-out infinite;
+    transition:transform .25s ease;
+  }
+  .gift-btn:hover .gift-wrap{transform:scale(1.07)}
+  .gift-btn:active .gift-wrap{transform:scale(.95)}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .lid{
+    position:absolute;top:0;left:-6px;width:152px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,#e53935,var(--red));
+    box-shadow:0 6px 14px rgba(0,0,0,.35);z-index:2;
+    transition:transform .45s cubic-bezier(.22,1.2,.36,1),opacity .35s;
+  }
+  .lid::after{
+    content:"";position:absolute;left:50%;top:0;bottom:0;width:24px;transform:translateX(-50%);
+    background:linear-gradient(180deg,#fde047,var(--gold));
+  }
+  .bow{
+    position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:64px;height:20px;
+  }
+  .bow::before,.bow::after{
+    content:"";position:absolute;width:28px;height:18px;border:5px solid var(--gold);border-radius:50% 50% 0 50%;
+  }
+  .bow::before{left:2px;transform:rotate(-20deg)}
+  .bow::after{right:2px;border-radius:50% 50% 50% 0;transform:rotate(20deg)}
+  .box{
+    position:absolute;top:30px;left:0;width:140px;height:102px;border-radius:0 0 14px 14px;
+    background:linear-gradient(160deg,#d32f2f,#8e1414);
+    box-shadow:0 16px 32px rgba(0,0,0,.45);
+  }
+  .box::after{
+    content:"";position:absolute;left:50%;top:0;bottom:0;width:24px;transform:translateX(-50%);
+    background:linear-gradient(180deg,var(--gold),#d99b1e);
+  }
+  .tap-hint{
+    font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.03em;
+  }
+
+  .wish-card{
+    display:none;width:100%;padding:22px 18px;border-radius:20px;
+    background:linear-gradient(145deg,#fffbeb,#fef3c7);color:#1e293b;
+    border:2px solid var(--gold);box-shadow:0 14px 30px rgba(0,0,0,.35);
+    animation:popIn .4s cubic-bezier(.16,1.2,.3,1);
+  }
+  .wish-card.show{display:block}
+  @keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+  .wish-tag{
+    display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;
+    background:var(--red);color:#fff;text-transform:uppercase;margin-bottom:10px;
+  }
+  .wish-text{margin:0 0 10px;font-size:17px;line-height:1.55;font-weight:700;color:#0f172a}
+  .wish-from{font-size:12px;color:#475569;font-weight:600}
+
+  .actions{
+    display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;
+  }
+  .actions.show{display:grid}
+  .btn{
+    padding:12px 14px;border-radius:12px;border:0;cursor:pointer;font-size:13px;font-weight:800;
+    transition:transform .15s,filter .15s;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .btn-primary{grid-column:span 2;background:linear-gradient(135deg,#e53935,var(--red));color:#fff;font-size:15px}
+  .btn-copy{background:#1e3a5f;color:#fff;border:1px solid rgba(255,255,255,.2)}
+  .btn-wa{background:#16a34a;color:#fff}
+
+  .opened-count{margin-top:14px;font-size:12px;color:#94a3b8}
+</style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="snow-bg" id="snowBg"></div>
+
+  <main class="stage">
+    <div class="pill">🎁 Surprise Holiday Box</div>
+    <h1>Open Your <span>Christmas Gift</span></h1>
+    <p class="subtitle">Tap the festive gift box below to unwrap a heartwarming, funny, or inspiring Christmas surprise wish!</p>
+
+    <div class="gift-zone">
+      <button class="gift-btn" id="giftBtn" aria-label="Open Christmas Gift">
+        <div class="gift-wrap">
+          <div class="lid"><div class="bow"></div></div>
+          <div class="box"></div>
+        </div>
+        <span class="tap-hint">Tap the Gift Box to Open ✨</span>
+      </button>
+
+      <div class="wish-card" id="wishCard" aria-live="polite">
+        <span class="wish-tag" id="wishTag">Christmas Blessing</span>
+        <p class="wish-text" id="wishText"></p>
+        <div class="wish-from">🎄 Merry Christmas 2026!</div>
+      </div>
+    </div>
+
+    <div class="actions" id="actions">
+      <button class="btn btn-copy" id="copyBtn">📋 Copy Wish</button>
+      <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">💬 Share on WhatsApp</a>
+      <button class="btn btn-primary" id="anotherBtn">🎁 Open Another Gift</button>
+    </div>
+
+    <div class="opened-count">Gifts unwrapped this session: <strong id="countVal" style="color:#F5C542">0</strong></div>
+  </main>
+
+<script>
+(() => {
+  const WISHES = [
+    { tag: "Heartwarming Wish", text: "May your home be filled with the warmth of family, the magic of Christmas lights, and endless joy throughout 2026!" },
+    { tag: "Joy & Peace", text: "Wishing you peaceful nights, bright mornings, and a heart full of gratitude this Christmas season." },
+    { tag: "Friendship Gift", text: "Good friends are the best gifts life gives us. Merry Christmas to someone who makes every year brighter!" },
+    { tag: "Family Blessing", text: "May the spirit of Christmas bring your loved ones closer together and fill your table with laughter and love." },
+    { tag: "Success & Hope", text: "May every dream you plant this winter blossom into wonderful blessings in the coming year. Merry Christmas!" },
+    { tag: "Funny Holiday Note", text: "Santa checked his list twice and decided you deserve extra cookies, zero stress, and a very Merry Christmas!" },
+    { tag: "Golden Blessing", text: "May this festive season sparkle with unforgettable moments and bring happiness that lasts all year long." },
+    { tag: "Love & Warmth", text: "Sending you a big box wrapped in love, tied with peace, and sealed with warm Christmas wishes!" },
+    { tag: "Inspirational", text: "No matter how cold the winter gets, may kindness and hope keep your spirit glowing bright. Merry Christmas!" },
+    { tag: "Festive Cheer", text: "May your cocoa stay warm, your heart stay light, and your Christmas days shine merry and bright!" },
+    { tag: "Peaceful Wish", text: "Wishing you health, harmony, and quiet moments of pure joy under the Christmas tree this year." },
+    { tag: "Holiday Magic", text: "May the magic of Christmas morning stay in your heart long after the decorations come down!" },
+    { tag: "Gratitude Note", text: "Thank you for bringing smiles into the world. Wishing you a truly magical and blessed Christmas 2026!" },
+    { tag: "Prosperity Wish", text: "May Christmas bring new opportunities, good health, and abundant happiness to you and everyone you love." }
+  ];
+
+  // Lightweight CSS snow
+  const snowBg = document.getElementById('snowBg');
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const flakeCount = reduced ? 12 : 34;
+  for (let i = 0; i < flakeCount; i++) {
+    const el = document.createElement('div');
+    el.className = 'flake';
+    const size = 2 + Math.random() * 4;
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (5 + Math.random() * 7) + 's';
+    el.style.animationDelay = (-Math.random() * 8) + 's';
+    snowBg.appendChild(el);
+  }
+
+  // Confetti canvas burst
+  const cv = document.getElementById('confetti');
+  const ctx = cv.getContext('2d');
+  let particles = [];
+  function resizeCv() {
+    cv.width = window.innerWidth;
+    cv.height = window.innerHeight;
+  }
+  resizeCv();
+  window.addEventListener('resize', resizeCv);
+
+  function spawnConfetti() {
+    if (reduced) return;
+    const cols = ['#C62828', '#F5C542', '#22c55e', '#ffffff', '#38bdf8'];
+    for (let i = 0; i < 65; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 120 + Math.random() * 320;
+      particles.push({
+        x: cv.width / 2,
+        y: cv.height / 2 - 20,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 140,
+        size: 5 + Math.random() * 6,
+        color: cols[Math.floor(Math.random() * cols.length)],
+        life: 1.5
+      });
+    }
+  }
+
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.vy += 460 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+      ctx.globalAlpha = Math.max(0, p.life / 1.5);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.size, p.size * 0.65);
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  const giftBtn = document.getElementById('giftBtn');
+  const wishCard = document.getElementById('wishCard');
+  const wishTag = document.getElementById('wishTag');
+  const wishText = document.getElementById('wishText');
+  const actions = document.getElementById('actions');
+  const copyBtn = document.getElementById('copyBtn');
+  const waBtn = document.getElementById('waBtn');
+  const anotherBtn = document.getElementById('anotherBtn');
+  const countVal = document.getElementById('countVal');
+
+  let openedCount = 0;
+  let lastIndex = -1;
+  let currentWish = null;
+
+  function openGift() {
+    let idx;
+    do {
+      idx = Math.floor(Math.random() * WISHES.length);
+    } while (idx === lastIndex && WISHES.length > 1);
+    lastIndex = idx;
+    currentWish = WISHES[idx];
+
+    openedCount++;
+    countVal.textContent = openedCount;
+
+    giftBtn.style.display = 'none';
+    wishTag.textContent = currentWish.tag;
+    wishText.textContent = `"${currentWish.text}"`;
+    wishCard.classList.remove('show');
+    void wishCard.offsetWidth;
+    wishCard.classList.add('show');
+    actions.classList.add('show');
+
+    const shareMsg = encodeURIComponent(`🎄 ${currentWish.text}\n\nOpen your own Christmas gift here: ${window.location.href}`);
+    waBtn.href = `https://wa.me/?text=${shareMsg}`;
+    copyBtn.textContent = '📋 Copy Wish';
+    spawnConfetti();
+  }
+
+  function resetBox() {
+    wishCard.classList.remove('show');
+    actions.classList.remove('show');
+    giftBtn.style.display = 'flex';
+  }
+
+  giftBtn.addEventListener('click', openGift);
+  anotherBtn.addEventListener('click', () => {
+    resetBox();
+    setTimeout(openGift, 120);
+  });
+
+  copyBtn.addEventListener('click', () => {
+    if (!currentWish) return;
+    navigator.clipboard.writeText(`🎄 ${currentWish.text} — Merry Christmas 2026!`).then(() => {
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = '📋 Copy Wish'; }, 1800);
+    }).catch(() => {});
+  });
+})();
+</script>
+</body>
+</html>

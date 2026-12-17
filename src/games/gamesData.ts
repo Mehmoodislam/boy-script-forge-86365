@@ -22,8 +22,51 @@ export interface GameCategory {
 
 import puffFlapThumb from "@/assets/games/puff-flap-thumb.png";
 import ticTacToeThumb from "@/assets/games/tic-tac-toe-thumb.png";
+import catchGiftsThumb from "@/assets/games/catch-gifts-thumb.svg";
+import openGiftThumb from "@/assets/games/open-gift-thumb.svg";
+import christmasQuizThumb from "@/assets/games/christmas-quiz-thumb.svg";
+import christmasMemoryThumb from "@/assets/games/christmas-memory-thumb.svg";
 
 export const gameCategories: GameCategory[] = [
+    {
+        id: "christmas",
+        name: "Christmas Games",
+        description: "Festive holiday mini-games for mobile & desktop",
+        games: [
+            {
+                slug: "catch-the-christmas-gifts",
+                title: "Catch the Christmas Gifts",
+                description: "Slide Santa's sleigh with your mouse, finger, or arrow keys to catch falling holiday gifts and golden stars while dodging coal before the 60s timer ends.",
+                path: "/games/catch-the-christmas-gifts/index.html",
+                thumb: catchGiftsThumb,
+                controls: "Touch / Mouse / Arrow Keys",
+            },
+            {
+                slug: "open-your-christmas-gift",
+                title: "Open Your Christmas Gift",
+                description: "Tap the animated Christmas gift box to unwrap festive confetti and reveal a random heartwarming or funny holiday wish you can copy and share.",
+                path: "/games/open-your-christmas-gift/index.html",
+                thumb: openGiftThumb,
+                controls: "Tap / Click",
+            },
+            {
+                slug: "christmas-quiz",
+                title: "Christmas Trivia Quiz",
+                description: "Test your holiday knowledge across 10 fun multiple-choice Christmas trivia questions, discover festive fun facts, and share your final score.",
+                path: "/games/christmas-quiz/index.html",
+                thumb: christmasQuizThumb,
+                controls: "Tap / Click",
+            },
+            {
+                slug: "christmas-memory-game",
+                title: "Christmas Memory Match",
+                description: "Flip festive holiday cards and match all Christmas pairs in the fewest moves across 4x3, 4x4, and 5x4 board sizes.",
+                path: "/games/christmas-memory-game/index.html",
+                thumb: christmasMemoryThumb,
+                controls: "Tap / Click",
+            },
+        ],
+    },
     {
         id: "arcade",
         name: "Arcade",

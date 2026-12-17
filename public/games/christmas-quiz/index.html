@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Christmas Trivia Quiz</title>
+<style>
+  :root{
+    --red:#C62828;
+    --green:#14532D;
+    --gold:#F5C542;
+    --navy:#071B33;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{
+    margin:0;min-height:100%;
+    background:radial-gradient(circle at 50% 15%,#163a66,var(--navy) 80%);
+    color:#fff;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    display:flex;align-items:center;justify-content:center;padding:18px;
+  }
+  .container{
+    width:min(95vw,580px);border-radius:26px;padding:26px 22px;
+    background:rgba(10,30,56,.88);backdrop-filter:blur(10px);
+    border:2px solid rgba(245,197,66,.45);box-shadow:0 24px 60px rgba(0,0,0,.55);
+  }
+  .top-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-bottom:14px;font-size:13px;font-weight:700;
+  }
+  .badge{
+    padding:5px 12px;border-radius:999px;background:rgba(198,40,40,.28);
+    border:1px solid rgba(248,113,113,.45);color:#fee2e2;font-size:11px;text-transform:uppercase;
+  }
+  .progress-wrap{
+    width:100%;height:8px;border-radius:999px;background:rgba(255,255,255,.1);
+    overflow:hidden;margin-bottom:20px;
+  }
+  .progress-bar{
+    height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--red),var(--gold));transition:width .35s ease;
+  }
+  h1{margin:0 0 10px;font-size:26px;line-height:1.2}
+  h1 span{color:var(--gold)}
+  .q-text{margin:0 0 18px;font-size:19px;font-weight:700;line-height:1.4;color:#fff}
+  .options{display:grid;gap:10px;margin-bottom:16px}
+  .opt{
+    width:100%;text-align:left;padding:13px 16px;border-radius:14px;
+    border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+    color:#fff;font-size:15px;font-weight:600;cursor:pointer;
+    display:flex;align-items:center;gap:12px;transition:all .18s ease;
+  }
+  .opt:hover:not(:disabled){background:rgba(245,197,66,.16);border-color:var(--gold)}
+  .opt:disabled{cursor:default}
+  .opt.correct{background:rgba(22,163,74,.28);border-color:#4ade80;color:#dcfce7}
+  .opt.wrong{background:rgba(220,38,38,.28);border-color:#f87171;color:#fee2e2}
+  .opt-letter{
+    width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.12);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;shrink:0;flex-shrink:0;
+  }
+  .fact{
+    display:none;padding:12px 14px;border-radius:14px;margin-bottom:16px;
+    background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.35);
+    font-size:13px;line-height:1.5;color:#fef3c7;
+  }
+  .fact.show{display:block}
+  .btn{
+    width:100%;padding:14px 18px;border:0;border-radius:14px;cursor:pointer;
+    font-size:15px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#e53935,var(--red));
+    box-shadow:0 8px 22px rgba(198,40,40,.4);transition:transform .15s,filter .15s;
+    text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn.hidden{display:none}
+  .result-screen{display:none;text-align:center}
+  .result-screen.show{display:block}
+  .big-score{
+    font-size:52px;font-weight:900;color:var(--gold);margin:10px 0 4px;line-height:1;
+  }
+  .rank{font-size:18px;font-weight:700;color:#86efac;margin-bottom:10px}
+  .share-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 12px;
+  }
+  .btn-wa{background:#16a34a;box-shadow:none}
+  .btn-copy{background:#1e3a5f;border:1px solid rgba(255,255,255,.2);box-shadow:none}
+</style>
+</head>
+<body>
+  <div class="container">
+    <!-- Quiz View -->
+    <div id="quizView">
+      <div class="top-bar">
+        <span class="badge" id="qCounter">Question 1 / 10</span>
+        <span>Score: <strong id="scoreDisplay" style="color:#F5C542">0</strong></span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <h1 style="font-size:14px;color:#cbd5e1;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">
+        🎄 Christmas <span>Trivia Quiz</span>
+      </h1>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="fact" id="factBox"></div>
+      <button class="btn hidden" id="nextBtn">Next Question →</button>
+    </div>
+
+    <!-- Result View -->
+    <div class="result-screen" id="resultView">
+      <span class="badge">🎅 Quiz Complete!</span>
+      <h1>Your Christmas <span>Score</span></h1>
+      <div class="big-score" id="finalScoreText">0 / 10</div>
+      <div class="rank" id="rankTitle">Holiday Elf</div>
+      <p id="rankDesc" style="color:#cbd5e1;font-size:14px;line-height:1.5;margin:0 0 12px"></p>
+
+      <div class="share-row">
+        <a class="btn btn-wa" id="waShare" href="#" target="_blank" rel="noopener">💬 Share Score</a>
+        <button class="btn btn-copy" id="copyScoreBtn">📋 Copy Result</button>
+      </div>
+      <button class="btn" id="playAgainBtn">Play Quiz Again ↻</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const QUESTIONS = [
+    {
+      q: "In the song 'Twelve Days of Christmas', how many total gifts are given across all 12 verses?",
+      opts: ["78 gifts", "144 gifts", "364 gifts", "120 gifts"],
+      ans: 2,
+      fact: "Fun fact: Adding up 1 + (1+2) + ... + (1+...+12) equals 364 total gifts — one for nearly every day of the year!"
+    },
+    {
+      q: "Which country is widely credited with starting the tradition of putting up a Christmas tree?",
+      opts: ["France", "Germany", "Canada", "Italy"],
+      ans: 1,
+      fact: "Devout Christians in Germany brought decorated evergreen trees into their homes as early as the 16th century."
+    },
+    {
+      q: "Which reindeer's name comes from the German word for 'thunder'?",
+      opts: ["Blitzen", "Donner", "Comet", "Vixen"],
+      ans: 1,
+      fact: "Donner means 'thunder' in German, and Blitzen means 'lightning'!"
+    },
+    {
+      q: "What popular Christmas song was originally written for Thanksgiving in 1857?",
+      opts: ["Silent Night", "Jingle Bells", "Deck the Halls", "Winter Wonderland"],
+      ans: 1,
+      fact: "James Lord Pierpont originally published 'The One Horse Open Sleigh' for a Thanksgiving program before it became a Christmas classic."
+    },
+    {
+      q: "What snack do children traditionally leave out for Santa's reindeer in the UK and Australia?",
+      opts: ["Carrots", "Apples", "Peanut butter", "Gingerbread"],
+      ans: 0,
+      fact: "Children leave carrots (and sometimes oats) for the reindeer alongside cookies or mince pies for Santa."
+    },
+    {
+      q: "In what modern-day country was Saint Nicholas originally born?",
+      opts: ["Greece", "Norway", "Turkey", "Finland"],
+      ans: 2,
+      fact: "Saint Nicholas was born around 280 AD in Patara, near Myra in modern-day Turkey."
+    },
+    {
+      q: "Which ocean island celebrates Christmas first each year because of its time zone?",
+      opts: ["Fiji", "Kiribati (Kiritimati)", "New Zealand", "Hawaii"],
+      ans: 1,
+      fact: "Kiritimati (Christmas Island) in Kiribati sits in UTC+14, making it the very first place on Earth to ring in December 25."
+    },
+    {
+      q: "In the movie 'Home Alone', where are the McCallister family traveling when they accidentally leave Kevin behind?",
+      opts: ["London", "New York", "Paris", "Rome"],
+      ans: 2,
+      fact: "They were flying from Chicago to Paris to spend Christmas with family."
+    },
+    {
+      q: "What red-and-green plant is famously known as the 'Christmas Flower'?",
+      opts: ["Poinsettia", "Hibiscus", "Amaryllis", "Camellia"],
+      ans: 0,
+      fact: "Native to Mexico, the bright red poinsettia became a global holiday symbol in the 19th century."
+    },
+    {
+      q: "What baked holiday treat was inspired by Queen Elizabeth I decorating figures to look like visiting guests?",
+      opts: ["Fruitcake", "Gingerbread Men", "Shortbread", "Yule Log"],
+      ans: 1,
+      fact: "Queen Elizabeth I had royal bakers make gingerbread cookies shaped like her important visitors!"
+    }
+  ];
+
+  const quizView = document.getElementById('quizView');
+  const resultView = document.getElementById('resultView');
+  const qCounter = document.getElementById('qCounter');
+  const scoreDisplay = document.getElementById('scoreDisplay');
+  const progressBar = document.getElementById('progressBar');
+  const qText = document.getElementById('qText');
+  const optionsBox = document.getElementById('optionsBox');
+  const factBox = document.getElementById('factBox');
+  const nextBtn = document.getElementById('nextBtn');
+
+  const finalScoreText = document.getElementById('finalScoreText');
+  const rankTitle = document.getElementById('rankTitle');
+  const rankDesc = document.getElementById('rankDesc');
+  const waShare = document.getElementById('waShare');
+  const copyScoreBtn = document.getElementById('copyScoreBtn');
+  const playAgainBtn = document.getElementById('playAgainBtn');
+
+  let current = 0;
+  let score = 0;
+  const letters = ['A', 'B', 'C', 'D'];
+
+  function renderQuestion() {
+    const item = QUESTIONS[current];
+    qCounter.textContent = `Question ${current + 1} / ${QUESTIONS.length}`;
+    scoreDisplay.textContent = score;
+    progressBar.style.width = `${(current / QUESTIONS.length) * 100}%`;
+    qText.textContent = item.q;
+    factBox.classList.remove('show');
+    factBox.textContent = '';
+    nextBtn.classList.add('hidden');
+    optionsBox.innerHTML = '';
+
+    item.opts.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${optText}</span>`;
+      btn.addEventListener('click', () => handleAnswer(idx, btn));
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(selectedIdx) {
+    const item = QUESTIONS[current];
+    const buttons = optionsBox.querySelectorAll('.opt');
+    buttons.forEach((b, i) => {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add('correct');
+      else if (i === selectedIdx) b.classList.add('wrong');
+    });
+
+    if (selectedIdx === item.ans) {
+      score++;
+      scoreDisplay.textContent = score;
+    }
+
+    factBox.textContent = item.fact;
+    factBox.classList.add('show');
+    nextBtn.textContent = current === QUESTIONS.length - 1 ? 'See My Final Score 🎉' : 'Next Question →';
+    nextBtn.classList.remove('hidden');
+  }
+
+  function showResults() {
+    quizView.style.display = 'none';
+    resultView.classList.add('show');
+    finalScoreText.textContent = `${score} / ${QUESTIONS.length}`;
+
+    let rank = 'Christmas Rookie ❄️';
+    let desc = 'Still warming up your holiday spirit — try again to boost your festive trivia score!';
+    if (score >= 9) {
+      rank = 'Santa’s Head Elf 🏆';
+      desc = 'Incredible! You know almost everything about Christmas history, traditions, and trivia.';
+    } else if (score >= 6) {
+      rank = 'Festive Star 🌟';
+      desc = 'Well done! You have solid Christmas knowledge and great holiday cheer.';
+    } else if (score >= 4) {
+      rank = 'Snowflake Explorer ☃️';
+      desc = 'Pretty good! Play once more and see if you can reach Santa’s Head Elf rank.';
+    }
+    rankTitle.textContent = rank;
+    rankDesc.textContent = desc;
+
+    const msg = `🎄 I scored ${score}/${QUESTIONS.length} (${rank}) on the Christmas Trivia Quiz! Think you can beat me? ${window.location.href}`;
+    waShare.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    copyScoreBtn.onclick = () => {
+      navigator.clipboard.writeText(msg).then(() => {
+        copyScoreBtn.textContent = '✅ Copied!';
+        setTimeout(() => { copyScoreBtn.textContent = '📋 Copy Result'; }, 1800);
+      }).catch(() => {});
+    };
+  }
+
+  nextBtn.addEventListener('click', () => {
+    current++;
+    if (current < QUESTIONS.length) renderQuestion();
+    else showResults();
+  });
+
+  playAgainBtn.addEventListener('click', () => {
+    current = 0;
+    score = 0;
+    resultView.classList.remove('show');
+    quizView.style.display = 'block';
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
