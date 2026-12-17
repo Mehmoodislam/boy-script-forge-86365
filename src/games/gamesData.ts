@@ -36,7 +36,7 @@ export const gameCategories: GameCategory[] = [
             {
                 slug: "catch-the-christmas-gifts",
                 title: "Catch the Christmas Gifts",
-                description: "Slide Santa's sleigh with your mouse, finger, or arrow keys to catch falling holiday gifts and golden stars while dodging coal before the 60s timer ends.",
+                description: "Slide Santa's sleigh to catch falling holiday gifts, earn streak combos, collect extra hearts, and dodge bombs — lose all 3 lives and it's Game Over!",
                 path: "/games/catch-the-christmas-gifts/index.html",
                 thumb: catchGiftsThumb,
                 controls: "Touch / Mouse / Arrow Keys",

@@ -22,18 +22,24 @@
   #gameCanvas{display:block;width:100vw;height:100vh}
   .hud{
     position:fixed;top:12px;left:50%;transform:translateX(-50%);
-    display:flex;align-items:center;gap:10px;z-index:10;
-    padding:8px 14px;border-radius:999px;
-    background:rgba(7,27,51,.78);backdrop-filter:blur(8px);
-    border:1.5px solid rgba(245,197,66,.4);box-shadow:0 8px 24px rgba(0,0,0,.35);
+    display:flex;align-items:center;gap:12px;z-index:10;
+    padding:8px 16px;border-radius:999px;
+    background:rgba(7,27,51,.82);backdrop-filter:blur(8px);
+    border:1.5px solid rgba(245,197,66,.45);box-shadow:0 8px 24px rgba(0,0,0,.35);
     max-width:calc(100vw - 110px);flex-wrap:wrap;justify-content:center;
   }
   .stat{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}
   .stat span.lbl{color:#cbd5e1;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
   .stat span.val{color:var(--gold);font-size:16px;font-variant-numeric:tabular-nums}
   .stat.timer span.val{color:#fff}
-  .stat.timer.low span.val{color:#ff6b6b;animation:pulse .6s infinite alternate}
-  @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
+  .stat.lives span.val{font-size:15px;letter-spacing:2px}
+  .combo-pill{
+    display:none;padding:2px 8px;border-radius:999px;
+    background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;
+    font-size:12px;font-weight:900;animation:popCombo .3s ease;
+  }
+  .combo-pill.show{display:inline-flex;align-items:center}
+  @keyframes popCombo{from{transform:scale(.7)}to{transform:scale(1)}}
   .top-btns{
     position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:15;
   }
@@ -44,43 +50,49 @@
     box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .15s,background .15s;
   }
   .icon-btn:hover{background:#12345d;transform:scale(1.06)}
+  .flash-red{
+    position:fixed;inset:0;pointer-events:none;z-index:8;
+    background:rgba(239,68,68,.38);opacity:0;transition:opacity .18s ease-out;
+  }
+  .flash-red.on{opacity:1}
   .overlay{
     position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
-    padding:16px;background:rgba(7,27,51,.75);backdrop-filter:blur(6px);
+    padding:16px;background:rgba(7,27,51,.78);backdrop-filter:blur(6px);
   }
   .overlay.hidden{display:none}
   .card{
-    width:min(92vw,440px);border-radius:24px;padding:28px 24px;text-align:center;
+    width:min(92vw,460px);border-radius:24px;padding:26px 22px;text-align:center;
     background:linear-gradient(160deg,#0f2d52,#071B33);
-    border:2px solid rgba(245,197,66,.5);box-shadow:0 24px 60px rgba(0,0,0,.6);
+    border:2px solid rgba(245,197,66,.55);box-shadow:0 24px 60px rgba(0,0,0,.65);
   }
   .badge{
     display:inline-block;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:800;
-    letter-spacing:.08em;text-transform:uppercase;background:rgba(198,40,40,.25);
-    color:#ffd7d7;border:1px solid rgba(198,40,40,.6);margin-bottom:10px;
+    letter-spacing:.08em;text-transform:uppercase;background:rgba(198,40,40,.28);
+    color:#ffd7d7;border:1px solid rgba(198,40,40,.65);margin-bottom:10px;
   }
-  .card h1{margin:0 0 8px;font-size:28px;line-height:1.15;color:#fff}
+  .card h1{margin:0 0 8px;font-size:27px;line-height:1.15;color:#fff}
   .card h1 span{color:var(--gold)}
-  .card p{margin:0 0 18px;font-size:14px;line-height:1.5;color:#cbd5e1}
+  .card p{margin:0 0 16px;font-size:14px;line-height:1.5;color:#cbd5e1}
   .legend{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;
+    display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:18px;
   }
   .legend-item{
-    padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.06);
+    padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.06);
     border:1px solid rgba(255,255,255,.1);font-size:12px;
   }
-  .legend-item .ico{font-size:22px;display:block;margin-bottom:4px}
+  .legend-item .ico{font-size:20px;display:block;margin-bottom:3px}
   .legend-item strong{display:block;color:var(--gold);font-size:12px}
+  .legend-item.bad{border-color:rgba(239,68,68,.38);background:rgba(239,68,68,.1)}
   .legend-item.bad strong{color:#ff7b7b}
   .score-box{
-    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 20px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px;
   }
   .score-tile{
-    padding:12px;border-radius:16px;background:rgba(255,255,255,.07);
+    padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.07);
     border:1px solid rgba(245,197,66,.28);
   }
-  .score-tile small{display:block;font-size:11px;text-transform:uppercase;color:#cbd5e1}
-  .score-tile b{font-size:26px;color:var(--gold)}
+  .score-tile small{display:block;font-size:10px;text-transform:uppercase;color:#cbd5e1}
+  .score-tile b{font-size:22px;color:var(--gold)}
   .primary-btn{
     width:100%;padding:14px 20px;border:0;border-radius:14px;cursor:pointer;
     background:linear-gradient(135deg,#e53935,var(--red));color:#fff;
@@ -89,16 +101,20 @@
   }
   .primary-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
   .primary-btn:active{transform:translateY(0)}
-  @media(max-width:520px){
-    .hud{top:56px;max-width:94vw;padding:6px 12px;gap:8px}
+  @media(max-width:560px){
+    .hud{top:56px;max-width:95vw;padding:6px 12px;gap:8px}
     .stat span.val{font-size:14px}
   }
 </style>
 </head>
 <body>
+  <div class="flash-red" id="flashRed"></div>
+
   <div class="hud" aria-live="polite">
+    <div class="stat lives"><span class="val" id="livesVal">❤️❤️❤️</span></div>
     <div class="stat"><span class="lbl">Score</span><span class="val" id="scoreVal">0</span></div>
-    <div class="stat timer" id="timerBox"><span class="lbl">Time</span><span class="val" id="timeVal">60s</span></div>
+    <span class="combo-pill" id="comboPill">🔥 x2</span>
+    <div class="stat timer"><span class="lbl">Time</span><span class="val" id="timeVal">0s</span></div>
     <div class="stat"><span class="lbl">Best</span><span class="val" id="bestVal">0</span></div>
   </div>
 
@@ -112,27 +128,29 @@
   <!-- Start Modal -->
   <div class="overlay" id="startOverlay">
     <div class="card">
-      <div class="badge">🎄 Christmas Arcade</div>
+      <div class="badge">🎄 Christmas Survival Arcade</div>
       <h1>Catch the <span>Christmas Gifts</span></h1>
-      <p>Slide Santa's sleigh left and right using your mouse, finger, or arrow keys to catch falling holiday gifts before time runs out!</p>
+      <p>You have <strong>3 Lives (❤️❤️❤️)</strong>! Catch every gift to build combos — drop a gift or hit a bomb and you lose a life!</p>
       <div class="legend">
-        <div class="legend-item"><span class="ico">🎁</span><strong>+10 pts</strong>Gift Box</div>
-        <div class="legend-item"><span class="ico">🌟</span><strong>+25 pts</strong>Gold Star</div>
-        <div class="legend-item bad"><span class="ico">🪨</span><strong>-15 pts</strong>Coal Lump</div>
+        <div class="legend-item"><span class="ico">🎁</span><strong>+10 pts (xCombo)</strong>Don't let it drop!</div>
+        <div class="legend-item"><span class="ico">🌟</span><strong>+25 pts Bonus</strong>Golden Star</div>
+        <div class="legend-item"><span class="ico">💖</span><strong>+1 Life</strong>Heart Power-Up</div>
+        <div class="legend-item bad"><span class="ico">💣</span><strong>-1 Life!</strong>Dodge the Bomb</div>
       </div>
-      <button class="primary-btn" id="startBtn">Start Catching Gifts</button>
+      <button class="primary-btn" id="startBtn">Start Game</button>
     </div>
   </div>
 
   <!-- Game Over Modal -->
   <div class="overlay hidden" id="endOverlay">
     <div class="card">
-      <div class="badge" id="endBadge">🎅 Time's Up!</div>
-      <h1 id="endTitle">Merry <span>Christmas!</span></h1>
-      <p id="endSubtitle">Great catching! Ready to beat your record?</p>
+      <div class="badge" id="endBadge">💀 Game Over!</div>
+      <h1 id="endTitle">Game <span>Over!</span></h1>
+      <p id="endSubtitle">You lost all 3 lives! Ready to beat your score?</p>
       <div class="score-box">
-        <div class="score-tile"><small>Your Score</small><b id="finalScore">0</b></div>
-        <div class="score-tile"><small>Best Score</small><b id="finalBest">0</b></div>
+        <div class="score-tile"><small>Score</small><b id="finalScore">0</b></div>
+        <div class="score-tile"><small>Survived</small><b id="finalTime">0s</b></div>
+        <div class="score-tile"><small>Best</small><b id="finalBest">0</b></div>
       </div>
       <button class="primary-btn" id="restartBtn">Play Again</button>
     </div>
@@ -145,16 +163,20 @@
   const scoreVal = document.getElementById('scoreVal');
   const timeVal = document.getElementById('timeVal');
   const bestVal = document.getElementById('bestVal');
-  const timerBox = document.getElementById('timerBox');
+  const livesVal = document.getElementById('livesVal');
+  const comboPill = document.getElementById('comboPill');
+  const flashRed = document.getElementById('flashRed');
   const startOverlay = document.getElementById('startOverlay');
   const endOverlay = document.getElementById('endOverlay');
   const finalScoreEl = document.getElementById('finalScore');
+  const finalTimeEl = document.getElementById('finalTime');
   const finalBestEl = document.getElementById('finalBest');
   const endBadge = document.getElementById('endBadge');
   const endSubtitle = document.getElementById('endSubtitle');
   const soundBtn = document.getElementById('soundBtn');
 
   const BEST_KEY = 'fip_christmas_catch_best';
+  const MAX_LIVES = 3;
   let bestScore = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
   bestVal.textContent = bestScore;
 
@@ -215,29 +237,85 @@
     initSnow();
   }
 
-  const basket = { x: 400, y: 500, w: 110, h: 36, vx: 0 };
+  const basket = { x: 400, y: 500, w: 110, h: 36 };
   const keys = { left: false, right: false };
   const drops = [];
   const pops = [];
 
   let score = 0;
-  let timeLeft = 60;
+  let lives = MAX_LIVES;
+  let combo = 0;
+  let elapsedSeconds = 0;
   let running = false;
   let spawnTimer = 0;
   let lastTime = performance.now();
   let secAccumulator = 0;
+  let shakeTime = 0;
+  let lastGiftX = null;
+  let deathReason = 'lives';
+
+  function renderLives() {
+    let str = '';
+    for (let i = 0; i < MAX_LIVES; i++) {
+      str += i < lives ? '❤️' : '🖤';
+    }
+    livesVal.textContent = str;
+  }
+
+  function updateComboUI() {
+    const mult = getMultiplier();
+    if (mult > 1) {
+      comboPill.textContent = `🔥 x${mult} (${combo})`;
+      comboPill.classList.add('show');
+    } else {
+      comboPill.classList.remove('show');
+    }
+  }
+
+  function getMultiplier() {
+    if (combo >= 20) return 4;
+    if (combo >= 10) return 3;
+    if (combo >= 5) return 2;
+    return 1;
+  }
+
+  function triggerDamageFeedback() {
+    shakeTime = reducedMotion ? 0 : 0.28;
+    flashRed.classList.add('on');
+    setTimeout(() => flashRed.classList.remove('on'), 180);
+  }
+
+  function loseLife(reason, xPos, yPos, label) {
+    lives = Math.max(0, lives - 1);
+    combo = 0;
+    renderLives();
+    updateComboUI();
+    triggerDamageFeedback();
+    addPop(xPos, yPos, label || '-1 ❤️', '#ff6b6b');
+    beep(150, 0.25, 'sawtooth', 0.09);
+
+    if (lives === 0) {
+      deathReason = reason;
+      endGame();
+    }
+  }
 
   function resetGame() {
     score = 0;
-    timeLeft = 60;
+    lives = MAX_LIVES;
+    combo = 0;
+    elapsedSeconds = 0;
     drops.length = 0;
     pops.length = 0;
-    spawnTimer = 0;
+    spawnTimer = 0.25;
     secAccumulator = 0;
+    shakeTime = 0;
+    lastGiftX = W / 2;
     basket.x = W / 2;
     scoreVal.textContent = '0';
-    timeVal.textContent = '60s';
-    timerBox.classList.remove('low');
+    timeVal.textContent = '0s';
+    renderLives();
+    updateComboUI();
     startOverlay.classList.add('hidden');
     endOverlay.classList.add('hidden');
     running = true;
@@ -248,7 +326,6 @@
   document.getElementById('restartBtn').addEventListener('click', resetGame);
   document.getElementById('restartTopBtn').addEventListener('click', resetGame);
 
-  // Input handlers
   function moveBasketTo(clientX) {
     if (!running) return;
     basket.x = Math.min(Math.max(clientX, basket.w / 2 + 6), W - basket.w / 2 - 6);
@@ -269,28 +346,44 @@
   function spawnDrop() {
     const roll = Math.random();
     let kind = 'gift';
-    if (roll > 0.85) kind = 'star';
-    else if (roll > 0.68) kind = 'coal';
+    // Bombs become slightly more frequent over survival time (from 18% up to 34%)
+    const bombChance = Math.min(0.34, 0.18 + elapsedSeconds * 0.002);
+    if (lives < MAX_LIVES && roll > 0.94) {
+      kind = 'heart';
+    } else if (roll < bombChance) {
+      kind = 'bomb';
+    } else if (roll > 0.84) {
+      kind = 'star';
+    }
 
-    const elapsed = 60 - timeLeft;
-    const speedBoost = 1 + (elapsed / 60) * 0.85;
-    const baseSpeed = kind === 'star' ? 230 : kind === 'coal' ? 200 : 165;
+    const speedBoost = 1 + Math.min(1.6, elapsedSeconds * 0.015);
+    const baseSpeed = kind === 'star' ? 235 : kind === 'bomb' ? 205 : kind === 'heart' ? 195 : 170;
     const colors = ['#C62828', '#15803d', '#1d4ed8', '#9333ea'];
+
+    let xPos = 32 + Math.random() * Math.max(40, W - 64);
+    // Keep required gifts fairly reachable from previous gift
+    if (kind === 'gift' && lastGiftX !== null) {
+      const maxJump = Math.min(W * 0.55, 340);
+      const minX = Math.max(32, lastGiftX - maxJump);
+      const maxX = Math.min(W - 32, lastGiftX + maxJump);
+      xPos = minX + Math.random() * Math.max(10, maxX - minX);
+      lastGiftX = xPos;
+    }
 
     drops.push({
       kind,
-      x: 28 + Math.random() * Math.max(40, W - 56),
+      x: xPos,
       y: -36,
       r: kind === 'star' ? 18 : 21,
-      vy: (baseSpeed + Math.random() * 75) * speedBoost,
-      rot: (Math.random() - 0.5) * 0.4,
-      vrot: (Math.random() - 0.5) * 1.6,
+      vy: (baseSpeed + Math.random() * 65) * speedBoost,
+      rot: (Math.random() - 0.5) * 0.35,
+      vrot: (Math.random() - 0.5) * 1.5,
       color: colors[Math.floor(Math.random() * colors.length)]
     });
   }
 
   function addPop(x, y, text, color) {
-    pops.push({ x, y, text, color, life: 0.75 });
+    pops.push({ x, y, text, color, life: 0.85 });
   }
 
   function endGame() {
@@ -303,17 +396,16 @@
       isNewBest = true;
     }
     finalScoreEl.textContent = score;
+    finalTimeEl.textContent = elapsedSeconds + 's';
     finalBestEl.textContent = bestScore;
-    endBadge.textContent = isNewBest ? '🏆 New High Score!' : "🎅 Time's Up!";
-    endSubtitle.textContent = isNewBest
-      ? 'Amazing reflexes! You set a brand new Christmas record.'
-      : 'Nice job! Click Play Again to score even higher.';
+    endBadge.textContent = isNewBest ? '🏆 New High Score!' : '💀 Game Over!';
+    endSubtitle.textContent = deathReason === 'bomb'
+      ? '💥 Boom! You caught a holiday bomb on your final heart!'
+      : '💔 Too many Christmas gifts hit the snow!';
     endOverlay.classList.remove('hidden');
-    beep(660, 0.25, 'triangle', 0.1);
   }
 
   function update(dt) {
-    // Snowflakes
     for (const f of flakes) {
       f.y += f.vy * dt;
       f.x += f.vx * dt;
@@ -322,36 +414,35 @@
       if (f.x > W + 5) f.x = -5;
     }
 
+    if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+
+    for (let i = pops.length - 1; i >= 0; i--) {
+      pops[i].y -= 42 * dt;
+      pops[i].life -= dt;
+      if (pops[i].life <= 0) pops.splice(i, 1);
+    }
+
     if (!running) return;
 
-    // Keyboard movement
-    const kbSpeed = Math.max(460, W * 0.72);
+    const kbSpeed = Math.max(520, W * 0.78);
     if (keys.left) basket.x -= kbSpeed * dt;
     if (keys.right) basket.x += kbSpeed * dt;
     basket.x = Math.min(Math.max(basket.x, basket.w / 2 + 6), W - basket.w / 2 - 6);
 
-    // Timer
     secAccumulator += dt;
     if (secAccumulator >= 1) {
       secAccumulator -= 1;
-      timeLeft = Math.max(0, timeLeft - 1);
-      timeVal.textContent = timeLeft + 's';
-      if (timeLeft <= 10) timerBox.classList.add('low');
-      if (timeLeft === 0) {
-        endGame();
-        return;
-      }
+      elapsedSeconds += 1;
+      timeVal.textContent = elapsedSeconds + 's';
     }
 
-    // Spawn interval speeds up gently
-    const spawnInterval = Math.max(0.28, 0.68 - ((60 - timeLeft) / 60) * 0.34);
+    const spawnInterval = Math.max(0.30, 0.74 - elapsedSeconds * 0.0055);
     spawnTimer += dt;
     if (spawnTimer >= spawnInterval) {
       spawnTimer -= spawnInterval;
       spawnDrop();
     }
 
-    // Update drops & collision
     for (let i = drops.length - 1; i >= 0; i--) {
       const d = drops[i];
       d.y += d.vy * dt;
@@ -362,34 +453,54 @@
 
       if (hitX && hitY) {
         if (d.kind === 'gift') {
-          score += 10;
-          addPop(d.x, basket.y - 26, '+10 🎁', '#F5C542');
-          beep(523, 0.12, 'triangle', 0.08);
+          combo += 1;
+          const mult = getMultiplier();
+          const pts = 10 * mult;
+          score += pts;
+          addPop(d.x, basket.y - 28, mult > 1 ? `+${pts} (x${mult}) 🎁` : `+${pts} 🎁`, '#F5C542');
+          beep(520 + Math.min(combo * 14, 300), 0.11, 'triangle', 0.08);
+          updateComboUI();
         } else if (d.kind === 'star') {
-          score += 25;
-          addPop(d.x, basket.y - 26, '+25 🌟', '#fde047');
+          combo += 1;
+          const pts = 25 * getMultiplier();
+          score += pts;
+          addPop(d.x, basket.y - 28, `+${pts} 🌟`, '#fde047');
           beep(784, 0.18, 'sine', 0.09);
-        } else {
-          score = Math.max(0, score - 15);
-          addPop(d.x, basket.y - 26, '-15 🪨', '#ff6b6b');
-          beep(170, 0.22, 'sawtooth', 0.07);
+          updateComboUI();
+        } else if (d.kind === 'heart') {
+          if (lives < MAX_LIVES) {
+            lives += 1;
+            renderLives();
+            addPop(d.x, basket.y - 28, '+1 ❤️', '#4ade80');
+          } else {
+            score += 30;
+            addPop(d.x, basket.y - 28, '+30 💖', '#4ade80');
+          }
+          beep(660, 0.2, 'sine', 0.09);
+        } else if (d.kind === 'bomb') {
+          drops.splice(i, 1);
+          loseLife('bomb', d.x, basket.y - 28, '💥 -1 ❤️');
+          continue;
         }
         scoreVal.textContent = score;
         drops.splice(i, 1);
         continue;
       }
 
-      if (d.y > H + 40) drops.splice(i, 1);
-    }
-
-    for (let i = pops.length - 1; i >= 0; i--) {
-      pops[i].y -= 42 * dt;
-      pops[i].life -= dt;
-      if (pops[i].life <= 0) pops.splice(i, 1);
+      // Ground collision
+      if (d.y > H - 24) {
+        drops.splice(i, 1);
+        if (d.kind === 'gift') {
+          loseLife('drop', Math.min(Math.max(d.x, 45), W - 45), H - 52, 'Dropped! -1 ❤️');
+        } else if (d.kind === 'star') {
+          combo = 0;
+          updateComboUI();
+        }
+      }
     }
   }
 
-  function drawGift(d) {
+  function drawDrop(d) {
     ctx.save();
     ctx.translate(d.x, d.y);
     ctx.rotate(d.rot);
@@ -402,7 +513,6 @@
       ctx.fillStyle = '#F5C542';
       ctx.fillRect(-3.5, -s / 2, 7, s);
       ctx.fillRect(-s / 2, -3.5, s, 7);
-      // Bow
       ctx.beginPath();
       ctx.arc(-5, -s / 2 - 2, 5, 0, Math.PI * 2);
       ctx.arc(5, -s / 2 - 2, 5, 0, Math.PI * 2);
@@ -421,18 +531,32 @@
       }
       ctx.closePath();
       ctx.fill();
+    } else if (d.kind === 'heart') {
+      ctx.font = '32px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('💖', 0, 2);
     } else {
-      ctx.fillStyle = '#334155';
-      ctx.beginPath();
-      ctx.arc(0, 0, d.r * 0.85, 0, Math.PI * 2);
-      ctx.fill();
+      // Bomb with red warning outline and fuse spark
       ctx.fillStyle = '#1e293b';
       ctx.beginPath();
-      ctx.arc(-4, -3, d.r * 0.35, 0, Math.PI * 2);
+      ctx.arc(0, 3, d.r * 0.85, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.5;
       ctx.stroke();
+      // Fuse
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -d.r * 0.75);
+      ctx.quadraticCurveTo(6, -d.r * 1.15, 11, -d.r * 1.1);
+      ctx.stroke();
+      // Spark
+      ctx.fillStyle = '#F5C542';
+      ctx.beginPath();
+      ctx.arc(12, -d.r * 1.1, 4, 0, Math.PI * 2);
+      ctx.fill();
     }
     ctx.restore();
   }
@@ -442,7 +566,6 @@
     ctx.translate(basket.x, basket.y);
     const w = basket.w, h = basket.h;
 
-    // Gold runners
     ctx.strokeStyle = '#F5C542';
     ctx.lineWidth = 4;
     ctx.lineCap = 'round';
@@ -452,7 +575,6 @@
     ctx.quadraticCurveTo(w * 0.58, h * 0.5, w * 0.55, h * 0.25);
     ctx.stroke();
 
-    // Sleigh body
     const grad = ctx.createLinearGradient(0, -h * 0.4, 0, h * 0.4);
     grad.addColorStop(0, '#e53935');
     grad.addColorStop(1, '#991b1b');
@@ -461,20 +583,22 @@
     ctx.roundRect(-w * 0.48, -h * 0.38, w * 0.96, h * 0.78, [6, 6, 16, 16]);
     ctx.fill();
 
-    // Gold trim
     ctx.fillStyle = '#F5C542';
     ctx.fillRect(-w * 0.48, -h * 0.38, w * 0.96, 6);
     ctx.restore();
   }
 
   function draw() {
-    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    if (shakeTime > 0) {
+      const mag = (shakeTime / 0.28) * 9;
+      ctx.translate((Math.random() - 0.5) * mag * 2, (Math.random() - 0.5) * mag * 2);
+    }
+    ctx.clearRect(-20, -20, W + 40, H + 40);
 
-    // Subtle snowy ground
     ctx.fillStyle = 'rgba(255,255,255,0.08)';
     ctx.fillRect(0, H - 36, W, 36);
 
-    // Snowflakes
     ctx.fillStyle = 'rgba(255,255,255,0.75)';
     for (const f of flakes) {
       ctx.beginPath();
@@ -482,18 +606,18 @@
       ctx.fill();
     }
 
-    for (const d of drops) drawGift(d);
+    for (const d of drops) drawDrop(d);
     drawSleigh();
 
-    // Score pops
-    ctx.font = 'bold 17px "Trebuchet MS", sans-serif';
+    ctx.font = 'bold 16px "Trebuchet MS", sans-serif';
     ctx.textAlign = 'center';
     for (const p of pops) {
-      ctx.globalAlpha = Math.max(0, p.life / 0.75);
+      ctx.globalAlpha = Math.max(0, p.life / 0.85);
       ctx.fillStyle = p.color;
       ctx.fillText(p.text, p.x, p.y);
     }
     ctx.globalAlpha = 1;
+    ctx.restore();
   }
 
   function loop(now) {
