@@ -130,6 +130,8 @@ function App() {
                             <Route path="/tools/compress-jpg-to-80kb" element={<JPGCompress80kbPage />} />
                             <Route path="/tools/compress-jpg-to-90kb" element={<JPGCompress90kbPage />} />
                             <Route path="/tools/compress-jpg-to-100kb" element={<JPGCompress100kbPage />} />
+                            <Route path="/tools/compress-jpg-to-100kb/" element={<JPGCompress100kbPage />} />
+                            <Route path="/compress-jpg-to-100kb" element={<Navigate to="/tools/compress-jpg-to-100kb" replace />} />
                             <Route path="/tools/compress-jpg-to-150kb" element={<JPGCompress150kbPage />} />
                             <Route path="/tools/compress-jpg-to-200kb" element={<JPGCompress200kbPage />} />
                             <Route path="/tools/compress-jpg-to-250kb" element={<JPGCompress250kbPage />} />
