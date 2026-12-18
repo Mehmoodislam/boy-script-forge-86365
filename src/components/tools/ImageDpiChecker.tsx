@@ -39,7 +39,7 @@ const schema = [
         "@type": "Article",
         headline: "Image DPI Checker – Check Image DPI Online Free",
         description:
-            "Check the DPI of any image online for free with our Image DPI Checker. Upload a photo to find its DPI, pixel dimensions, image resolution, and estimated print size.",
+            "Check image DPI online for free. Instantly find DPI of JPG, PNG and TIFF images, view metadata details and check image resolution. No upload required.",
         author: { "@type": "Organization", name: "FreeImagePrompt" },
         publisher: {
             "@type": "Organization",
@@ -48,7 +48,7 @@ const schema = [
         },
         mainEntityOfPage: { "@type": "WebPage", "@id": PAGE_URL },
         datePublished: "2026-08-02",
-        dateModified: "2026-11-26",
+        dateModified: "2026-12-18",
     },
     {
         "@context": "https://schema.org",
@@ -417,8 +417,8 @@ const ImageDpiChecker = () => {
     return (
         <div className="min-h-screen bg-[#F9F8F3] text-[#1C1917] font-sans">
             <SEOHead
-                title="Image DPI Checker – Check Image DPI Online Free | FreeImagePrompt"
-                description="Check the DPI of any image online for free with our Image DPI Checker. Upload a photo to find its DPI (dots per inch), pixel dimensions, image resolution, and estimated print size."
+                title="Check Image DPI Online Free – JPG, PNG & TIFF DPI Checker"
+                description="Check image DPI online for free. Instantly find DPI of JPG, PNG and TIFF images, view metadata details and check image resolution. No upload required."
                 canonicalUrl={PAGE_URL}
                 schema={schema as unknown as object}
             />
